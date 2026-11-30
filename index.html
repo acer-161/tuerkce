@@ -50,6 +50,9 @@ const GOLD_AT=2,ROUND=10;
 const W=RAW.trim().split("\n").map((l,i)=>{const[t,d,v]=l.split("|");return{i,t,d,v}});
 let S;try{S=JSON.parse(localStorage.getItem("tr1"))}catch(e){}
 S=S||{l:{},s:{}};
+const T={de:{back:"Zurück",prog:(n,m,g)=>`${n} von ${m} gelernt · ${g} Gold`,learn:"Lernen",test:"Test",reg:"Register",search:"Suchen",word:"Wort",gold:"Gold",learnedS:"Gelernt",notyet:"Noch nicht gelernt",right:"richtig",wrong:"falsch",alldone:"Alles gelernt",alldone2:"Im Test kannst du die Wörter jetzt festigen.",de:"Deutsch",tr:"Türkçe",mix:"Gemischt",tap:"Tippen zum Umdrehen",next:"Weiter",learnedB:"Gelernt",nothing:"Noch nichts zu testen",nothing2:"Markiere zuerst Wörter im Lernen als gelernt.",qs:"Fragen",hint:"Gelernte Wörter, schwache öfter.",of:"von",done:"Runde beendet",again:"Neue Runde",start:"Starten",correct:"Richtig",answer:"Antwort",check:"Prüfen",enter:"Gib eine Antwort ein",pres:"Gegenwart",ui:"Türkçe arayüz"},
+tr:{back:"Geri",prog:(n,m,g)=>`${m} kelimeden ${n} tanesi öğrenildi · ${g} altın`,learn:"Öğren",test:"Test",reg:"Liste",search:"Ara",word:"Kelime",gold:"Altın",learnedS:"Öğrenildi",notyet:"Henüz öğrenilmedi",right:"doğru",wrong:"yanlış",alldone:"Hepsi öğrenildi",alldone2:"Şimdi testte kelimeleri pekiştirebilirsin.",de:"Almanca",tr:"Türkçe",mix:"Karışık",tap:"Çevirmek için dokun",next:"Devam",learnedB:"Öğrendim",nothing:"Henüz test edilecek bir şey yok",nothing2:"Önce Öğren bölümünde kelimeleri öğrenildi olarak işaretle.",qs:"soru",hint:"Öğrenilen kelimeler, zayıf olanlar daha sık.",of:"/",done:"Tur bitti",again:"Yeni tur",start:"Başla",correct:"Doğru",answer:"Cevap",check:"Kontrol et",enter:"Bir cevap yaz",pres:"Şimdiki zaman",ui:"Deutsche Oberfläche"}};
+const ui=()=>S.ui||((navigator.language||"").startsWith("tr")?"tr":"de"),L=k=>T[ui()][k];
 const save=()=>{try{localStorage.setItem("tr1",JSON.stringify(S))}catch(e){}};
 const st=i=>S.s[i]||(S.s[i]={o:0,b:0});
 const isL=i=>!!S.l[i],isG=i=>isL(i)&&st(i).o>=GOLD_AT;
@@ -61,23 +64,23 @@ function conj(s){const l=s.slice(-1),vw=c=>"aıeioöuü".includes(c),H=v=>"aı".
  if(l=="a"||l=="e"){const p=[...s.slice(0,-1)].reverse().find(vw);b=s.slice(0,-1)+(p?H(p):l=="a"?"ı":"i")}
  else if(!"ıioöuü".includes(l))b+=H([...s].reverse().find(vw));
  b+="yor";return[["ben",b+"um"],["sen",b+"sun"],["o",b],["biz",b+"uz"],["siz",b+"sunuz"],["onlar",b+"lar"]]}
-const cjHtml=w=>w.v?`<small>Gegenwart</small><div class="cj">${conj(w.v).map(([p,f])=>`<span>${p}</span><span>${f}</span>`).join("")}</div>`:"";
-const chips=()=>`<div class="chips">${[["de","Deutsch"],["tr","Türkçe"],["mix","Gemischt"]].map(([k,n])=>`<button data-a="dir" data-d="${k}" class="${V.dir==k?"on":""}">${n}</button>`).join("")}</div>`;
-const hd=(t)=>`<div class="top"><button class="back" data-a="go" data-v="${V.scr=="detail"?"reg":"home"}" aria-label="Zurück">‹</button><b>${t}</b></div>`;
+const cjHtml=w=>w.v?`<small>${L("pres")}</small><div class="cj">${conj(w.v).map(([p,f])=>`<span>${p}</span><span>${f}</span>`).join("")}</div>`:"";
+const chips=()=>`<div class="chips">${[["de",L("de")],["tr",L("tr")],["mix",L("mix")]].map(([k,n])=>`<button data-a="dir" data-d="${k}" class="${V.dir==k?"on":""}">${n}</button>`).join("")}</div>`;
+const hd=(t)=>`<div class="top"><button class="back" data-a="go" data-v="${V.scr=="detail"?"reg":"home"}" aria-label="${L("back")}">‹</button><b>${t}</b></div>`;
 function norm(s,de){s=s.toLocaleLowerCase("tr").replace(/\(.*?\)/g,"").replace(/[?!.,']/g,"").trim();
  if(de)s=s.replace(/^(der|die|das|ein|eine|to)\s+/,"");return s.replace(/\s+/g," ")}
 const fold=s=>s.replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/[öô]/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/ä/g,"a").replace(/ß/g,"ss");
 
 function render(){
- const sc=V.scr;
+ const sc=V.scr;document.documentElement.lang=ui();
  if(sc=="home"){const n=W.filter(w=>isL(w.i)).length,g=W.filter(w=>isG(w.i)).length;
-  A.innerHTML=`<div style="margin-top:6vh"><div style="font:600 44px Georgia,serif">Türkçe</div><p class="mu">${n} von ${W.length} gelernt · ${g} gold</p><div class="bar"><i style="width:${100*n/W.length}%"></i></div></div><div style="flex:1"></div>
-  <button class="p" data-a="go" data-v="learn">Lernen</button><button data-a="go" data-v="test">Test</button><button data-a="go" data-v="reg">Register</button>`}
+  A.innerHTML=`<div style="margin-top:6vh"><div style="font:600 44px Georgia,serif">Türkçe</div><p class="mu">${L("prog")(n,W.length,g)}</p><div class="bar"><i style="width:${100*n/W.length}%"></i></div></div><div style="flex:1"></div>
+  <button class="p" data-a="go" data-v="learn">${L("learn")}</button><button data-a="go" data-v="test">${L("test")}</button><button data-a="go" data-v="reg">${L("reg")}</button><button class="mu" data-a="ui">${L("ui")}</button>`}
  else if(sc=="learn")learn();
  else if(sc=="test")test();
- else if(sc=="reg"){A.innerHTML=hd("Register")+`<input class="t" id="q" placeholder="Suchen" value="${esc(V.q)}" autocapitalize="off" autocorrect="off"><div id="ls"></div>`;list()}
+ else if(sc=="reg"){A.innerHTML=hd(L("reg"))+`<input class="t" id="q" placeholder="${L("search")}" value="${esc(V.q)}" autocapitalize="off" autocorrect="off"><div id="ls"></div>`;list()}
  else if(sc=="detail"){const w=W[V.id],s=st(w.i);
-  A.innerHTML=hd("Wort")+`<div class="card" style="cursor:default"><div class="w">${esc(w.t)}</div><div class="w" style="font-size:24px;color:var(--mu)">${esc(w.d)}</div>${cjHtml(w)}<small>${isG(w.i)?"Gold":isL(w.i)?"Gelernt":"Noch nicht gelernt"} · ${s.o} richtig · ${s.b} falsch</small></div>`}
+  A.innerHTML=hd(L("word"))+`<div class="card" style="cursor:default"><div class="w">${esc(w.t)}</div><div class="w" style="font-size:24px;color:var(--mu)">${esc(w.d)}</div>${cjHtml(w)}<small>${isG(w.i)?L("gold"):isL(w.i)?L("learnedS"):L("notyet")} · ${s.o} ${L("right")} · ${s.b} ${L("wrong")}</small></div>`}
 }
 function list(){const q=norm(V.q,false),f=fold(q);
  $("#ls").innerHTML=W.filter(w=>!q||fold(norm(w.t,false)).includes(f)||fold(norm(w.d,true)).includes(f)).map(w=>`<button class="li ${isG(w.i)?"o":isL(w.i)?"g":""}" data-a="open" data-id="${w.i}"><span>${esc(w.t)}</span><span>${esc(w.d)}</span></button>`).join("<div style='height:6px'></div>")}
@@ -85,28 +88,28 @@ function list(){const q=norm(V.q,false),f=fold(q);
 function nextLearn(){const r=W.filter(w=>!isL(w.i));
  if(!r.length){V.c=null}else{const a=V.c&&r.find(w=>w.i>V.c.w.i);V.c={w:a||r[0],de:showDe()}}V.flip=false}
 function learn(){if(!V.c)nextLearn();const c=V.c;
- if(!c){A.innerHTML=hd("Lernen")+`<div class="card" style="cursor:default"><div class="w">Alles gelernt</div><small>Im Test kannst du die Wörter jetzt festigen.</small></div>`;return}
+ if(!c){A.innerHTML=hd(L("learn"))+`<div class="card" style="cursor:default"><div class="w">${L("alldone")}</div><small>${L("alldone2")}</small></div>`;return}
  const w=c.w,front=c.de?w.d:w.t,back=c.de?w.t:w.d;
- A.innerHTML=hd("Lernen")+chips()+`<div class="card ${V.flip?"turn":""}" data-a="flip" role="button" tabindex="0"><small>${(V.flip?!c.de:c.de)?"Deutsch":"Türkçe"}</small><div class="w">${esc(V.flip?back:front)}</div>${V.flip?cjHtml(w):"<small>Tippen zum Umdrehen</small>"}</div><div class="row"><button data-a="skip">Weiter</button><button class="p" data-a="learned">Gelernt</button></div>`}
+ A.innerHTML=hd(L("learn"))+chips()+`<div class="card ${V.flip?"turn":""}" data-a="flip" role="button" tabindex="0"><small>${(V.flip?!c.de:c.de)?L("de"):L("tr")}</small><div class="w">${esc(V.flip?back:front)}</div>${V.flip?cjHtml(w):`<small>${L("tap")}</small>`}</div><div class="row"><button data-a="skip">${L("next")}</button><button class="p" data-a="learned">${L("learnedB")}</button></div>`}
 
-function pick(){const L=W.filter(w=>isL(w.i)).sort((a,b)=>S.l[b.i]-S.l[a.i]),t=V.t;
- const wt=L.map((w,k)=>(1+st(w.i).b*1.5+(k<5?2:0))*(isG(w.i)?.3:1)*(t.last==w.i&&L.length>1?0:1));
- let r=Math.random()*wt.reduce((a,b)=>a+b,0),k=0;while(k<L.length-1&&(r-=wt[k])>0)k++;
- t.q={w:L[k],de:showDe()};t.last=L[k].i;t.fb=null}
+function pick(){const ls=W.filter(w=>isL(w.i)).sort((a,b)=>S.l[b.i]-S.l[a.i]),t=V.t;
+ const wt=ls.map((w,k)=>(1+st(w.i).b*1.5+(k<5?2:0))*(isG(w.i)?.3:1)*(t.last==w.i&&ls.length>1?0:1));
+ let r=Math.random()*wt.reduce((a,b)=>a+b,0),k=0;while(k<ls.length-1&&(r-=wt[k])>0)k++;
+ t.q={w:ls[k],de:showDe()};t.last=ls[k].i;t.fb=null}
 function test(){
- if(!W.some(w=>isL(w.i))){A.innerHTML=hd("Test")+`<div class="card" style="cursor:default"><div class="w">Noch nichts zu testen</div><small>Markiere zuerst Wörter im Lernen als gelernt.</small></div><button class="p" data-a="go" data-v="learn">Lernen</button>`;return}
+ if(!W.some(w=>isL(w.i))){A.innerHTML=hd(L("test"))+`<div class="card" style="cursor:default"><div class="w">${L("nothing")}</div><small>${L("nothing2")}</small></div><button class="p" data-a="go" data-v="learn">${L("learn")}</button>`;return}
  const t=V.t;
- if(!t||t.done){A.innerHTML=hd("Test")+chips()+(t&&t.done?`<div class="card" style="cursor:default"><div class="w">${t.ok} von ${ROUND}</div><small>Runde beendet</small></div>`:`<div class="card" style="cursor:default"><div class="w">${ROUND} Fragen</div><small>Gelernte Wörter, schwache öfter.</small></div>`)+`<button class="p" data-a="start">${t&&t.done?"Neue Runde":"Starten"}</button>`;return}
+ if(!t||t.done){A.innerHTML=hd(L("test"))+chips()+(t&&t.done?`<div class="card" style="cursor:default"><div class="w">${t.ok} ${L("of")} ${ROUND}</div><small>${L("done")}</small></div>`:`<div class="card" style="cursor:default"><div class="w">${ROUND} ${L("qs")}</div><small>${L("hint")}</small></div>`)+`<button class="p" data-a="start">${t&&t.done?L("again"):L("start")}</button>`;return}
  const q=t.q,w=q.w,ans=q.de?w.t:w.d,fb=t.fb;
- A.innerHTML=hd(`Test ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?"Deutsch":"Türkçe"}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?"<small>Gold!</small>":""}`:`<div class="bad">Richtig: ${esc(ans)}</div>`):""}</div>`+
- (fb&&!fb.ok?`<button class="p" data-a="tnext">Weiter</button>`:fb?"":`${q.de?`<div class="ch">${[..."çğıöşü"].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div>`:""}<input class="t" id="in" placeholder="Antwort" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="er" class="bad" style="min-height:1.4em"></div><button class="p" data-a="check">Prüfen</button>`);
+ A.innerHTML=hd(`${L("test")} ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?`<small>${L("gold")}!</small>`:""}`:`<div class="bad">${L("correct")}: ${esc(ans)}</div>`):""}</div>`+
+ (fb&&!fb.ok?`<button class="p" data-a="tnext">${L("next")}</button>`:fb?"":`${`<div class="ch">${[...(q.de?"çğıöşü":"äöüß")].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div>`}<input class="t" id="in" placeholder="${L("answer")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="er" class="bad" style="min-height:1.4em"></div><button class="p" data-a="check">${L("check")}</button>`);
  const i=$("#in");if(i){i.focus();i.onkeydown=e=>{if(e.key=="Enter")check()}}
 }
 function check(){const t=V.t,q=t.q,w=q.w,v=$("#in").value;
- if(!v.trim()){$("#er").textContent="Gib eine Antwort ein";return}
+ if(!v.trim()){$("#er").textContent=L("enter");return}
  const tgt=(q.de?w.t:w.d).split("/"),de=!q.de,a=norm(v,de);
  const hit=tgt.some(x=>norm(x,de)==a),near=!hit&&tgt.some(x=>fold(norm(x,de))==fold(a)),s=st(w.i);
- if(hit||near){const was=isG(w.i);s.o++;t.ok++;t.fb={ok:true,note:near?"Richtig: "+(q.de?w.t:w.d):"",gold:!was&&isG(w.i)};setTimeout(tnext,near?1800:1000)}
+ if(hit||near){const was=isG(w.i);s.o++;t.ok++;t.fb={ok:true,note:near?L("correct")+": "+(q.de?w.t:w.d):"",gold:!was&&isG(w.i)};setTimeout(tnext,near?1800:1000)}
  else{s.b++;t.fb={ok:false}}
  save();test()}
 function tnext(){const t=V.t;if(V.scr!="test"||!t.fb)return;t.n++;if(t.n>=ROUND)t.done=true;else pick();test()}
@@ -122,6 +125,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a=="start"){V.t={n:0,ok:0,done:false};pick();test()}
  else if(a=="check")check();
  else if(a=="tnext")tnext();
+ else if(a=="ui"){S.ui=ui()=="tr"?"de":"tr";save();render()}
  else if(a=="ch"){const i=$("#in");i.value+=d.c;i.focus()}
  else if(a=="open"){V.scr="detail";V.id=+d.id;render()}
 });
