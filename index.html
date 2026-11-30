@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Türkçe">
+<meta name="theme-color" content="#eaf1f3">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Türkçe</title>
+<style>
+:root{--bg:#eaf1f3;--card:#fff;--tx:#0f2a3d;--mu:#5d7482;--ac:#1b5fa8;--ln:#cfdde3;--gr:#d6f0dd;--grt:#14532d;--go:#fbe7a1;--gt:#5c4100;--rd:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a23;--card:#15262f;--tx:#e6f0f4;--mu:#8fa6b3;--ac:#6cb0f0;--ln:#25394a;--gr:#17402a;--grt:#a7e8bd;--go:#5a4410;--gt:#fbe7a1;--rd:#f2a29c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.4 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;gap:12px;padding:12px 16px;overflow-y:auto}
+button,input{font:inherit;color:inherit}
+button{border:0;border-radius:12px;padding:14px;background:var(--card);box-shadow:0 0 0 1px var(--ln) inset;cursor:pointer}
+button:active{transform:scale(.98)}
+button.p{background:var(--ac);color:#fff;box-shadow:none;font-weight:600}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;align-items:center;gap:8px;min-height:44px}
+.top b{font:600 20px Georgia,serif}
+.back{padding:8px 12px}
+.chips{display:flex;gap:6px}
+.chips button{flex:1;padding:9px 4px;font-size:15px}
+.chips button.on{background:var(--ac);color:#fff;box-shadow:none}
+.card{flex:1;min-height:240px;background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--ln) inset;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;cursor:pointer}
+.card .w{font:600 34px/1.2 Georgia,serif;overflow-wrap:anywhere}
+.card small,.mu{color:var(--mu);font-size:14px}
+.turn{animation:turn .25s ease-out}
+@keyframes turn{from{transform:scaleX(.1)}to{transform:scaleX(1)}}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.cj{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:16px}
+.cj span:nth-child(odd){color:var(--mu);text-align:right}
+.bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+input.t{width:100%;padding:14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);font-size:20px}
+.ch{display:flex;gap:6px}.ch button{flex:1;padding:8px 0;font-size:18px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--ln);color:var(--mu);text-align:left;width:100%;box-shadow:none}
+.li.g{background:var(--gr);color:var(--grt)}.li.o{background:var(--go);color:var(--gt)}
+.ok{width:64px;height:64px;border-radius:50%;background:var(--gr);color:var(--grt);font-size:36px;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.flash{animation:fl .8s}@keyframes fl{0%,60%{background:var(--gr)}}
+.bad{color:var(--rd)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="app"></div>
+<script src="words.js"></script>
+<script>
+const GOLD_AT=2,ROUND=10;
+const W=RAW.trim().split("\n").map((l,i)=>{const[t,d,v]=l.split("|");return{i,t,d,v}});
+let S;try{S=JSON.parse(localStorage.getItem("tr1"))}catch(e){}
+S=S||{l:{},s:{}};
+const save=()=>{try{localStorage.setItem("tr1",JSON.stringify(S))}catch(e){}};
+const st=i=>S.s[i]||(S.s[i]={o:0,b:0});
+const isL=i=>!!S.l[i],isG=i=>isL(i)&&st(i).o>=GOLD_AT;
+const $=s=>document.querySelector(s),A=$("#app");
+let V={scr:"home",dir:"de",q:"",flip:false,c:null,t:null,id:null};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const showDe=()=>V.dir=="de"?true:V.dir=="tr"?false:Math.random()<.5;
+function conj(s){const l=s.slice(-1),vw=c=>"aıeioöuü".includes(c),H=v=>"aı".includes(v)?"ı":"ei".includes(v)?"i":"ou".includes(v)?"u":"ü";let b=s;
+ if(l=="a"||l=="e"){const p=[...s.slice(0,-1)].reverse().find(vw);b=s.slice(0,-1)+(p?H(p):l=="a"?"ı":"i")}
+ else if(!"ıioöuü".includes(l))b+=H([...s].reverse().find(vw));
+ b+="yor";return[["ben",b+"um"],["sen",b+"sun"],["o",b],["biz",b+"uz"],["siz",b+"sunuz"],["onlar",b+"lar"]]}
+const cjHtml=w=>w.v?`<small>Gegenwart</small><div class="cj">${conj(w.v).map(([p,f])=>`<span>${p}</span><span>${f}</span>`).join("")}</div>`:"";
+const chips=()=>`<div class="chips">${[["de","Deutsch"],["tr","Türkçe"],["mix","Gemischt"]].map(([k,n])=>`<button data-a="dir" data-d="${k}" class="${V.dir==k?"on":""}">${n}</button>`).join("")}</div>`;
+const top=(t)=>`<div class="top"><button class="back" data-a="go" data-v="${V.scr=="detail"?"reg":"home"}" aria-label="Zurück">‹</button><b>${t}</b></div>`;
+function norm(s,de){s=s.toLocaleLowerCase("tr").replace(/\(.*?\)/g,"").replace(/[?!.,']/g,"").trim();
+ if(de)s=s.replace(/^(der|die|das|ein|eine|to)\s+/,"");return s.replace(/\s+/g," ")}
+const fold=s=>s.replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/[öô]/g,"o").replace(/ş/g,"s").replace(/ü/g,"u").replace(/ä/g,"a").replace(/ß/g,"ss");
+
+function render(){
+ const sc=V.scr;
+ if(sc=="home"){const n=W.filter(w=>isL(w.i)).length,g=W.filter(w=>isG(w.i)).length;
+  A.innerHTML=`<div style="margin-top:6vh"><div style="font:600 44px Georgia,serif">Türkçe</div><p class="mu">${n} von ${W.length} gelernt · ${g} gold</p><div class="bar"><i style="width:${100*n/W.length}%"></i></div></div><div style="flex:1"></div>
+  <button class="p" data-a="go" data-v="learn">Lernen</button><button data-a="go" data-v="test">Test</button><button data-a="go" data-v="reg">Register</button>`}
+ else if(sc=="learn")learn();
+ else if(sc=="test")test();
+ else if(sc=="reg"){A.innerHTML=top("Register")+`<input class="t" id="q" placeholder="Suchen" value="${esc(V.q)}" autocapitalize="off" autocorrect="off"><div id="ls"></div>`;list()}
+ else if(sc=="detail"){const w=W[V.id],s=st(w.i);
+  A.innerHTML=top("Wort")+`<div class="card" style="cursor:default"><div class="w">${esc(w.t)}</div><div class="w" style="font-size:24px;color:var(--mu)">${esc(w.d)}</div>${cjHtml(w)}<small>${isG(w.i)?"Gold":isL(w.i)?"Gelernt":"Noch nicht gelernt"} · ${s.o} richtig · ${s.b} falsch</small></div>`}
+}
+function list(){const q=norm(V.q,false),f=fold(q);
+ $("#ls").innerHTML=W.filter(w=>!q||fold(norm(w.t,false)).includes(f)||fold(norm(w.d,true)).includes(f)).map(w=>`<button class="li ${isG(w.i)?"o":isL(w.i)?"g":""}" data-a="open" data-id="${w.i}"><span>${esc(w.t)}</span><span>${esc(w.d)}</span></button>`).join("<div style='height:6px'></div>")}
+
+function nextLearn(){const r=W.filter(w=>!isL(w.i));
+ if(!r.length){V.c=null}else{const a=V.c&&r.find(w=>w.i>V.c.w.i);V.c={w:a||r[0],de:showDe()}}V.flip=false}
+function learn(){if(!V.c)nextLearn();const c=V.c;
+ if(!c){A.innerHTML=top("Lernen")+`<div class="card" style="cursor:default"><div class="w">Alles gelernt</div><small>Im Test kannst du die Wörter jetzt festigen.</small></div>`;return}
+ const w=c.w,front=c.de?w.d:w.t,back=c.de?w.t:w.d;
+ A.innerHTML=top("Lernen")+chips()+`<div class="card ${V.flip?"turn":""}" data-a="flip" role="button" tabindex="0"><small>${(V.flip?!c.de:c.de)?"Deutsch":"Türkçe"}</small><div class="w">${esc(V.flip?back:front)}</div>${V.flip?cjHtml(w):"<small>Tippen zum Umdrehen</small>"}</div><div class="row"><button data-a="skip">Weiter</button><button class="p" data-a="learned">Gelernt</button></div>`}
+
+function pick(){const L=W.filter(w=>isL(w.i)).sort((a,b)=>S.l[b.i]-S.l[a.i]),t=V.t;
+ const wt=L.map((w,k)=>(1+st(w.i).b*1.5+(k<5?2:0))*(isG(w.i)?.3:1)*(t.last==w.i&&L.length>1?0:1));
+ let r=Math.random()*wt.reduce((a,b)=>a+b,0),k=0;while(k<L.length-1&&(r-=wt[k])>0)k++;
+ t.q={w:L[k],de:showDe()};t.last=L[k].i;t.fb=null}
+function test(){
+ if(!W.some(w=>isL(w.i))){A.innerHTML=top("Test")+`<div class="card" style="cursor:default"><div class="w">Noch nichts zu testen</div><small>Markiere zuerst Wörter im Lernen als gelernt.</small></div><button class="p" data-a="go" data-v="learn">Lernen</button>`;return}
+ const t=V.t;
+ if(!t||t.done){A.innerHTML=top("Test")+chips()+(t&&t.done?`<div class="card" style="cursor:default"><div class="w">${t.ok} von ${ROUND}</div><small>Runde beendet</small></div>`:`<div class="card" style="cursor:default"><div class="w">${ROUND} Fragen</div><small>Gelernte Wörter, schwache öfter.</small></div>`)+`<button class="p" data-a="start">${t&&t.done?"Neue Runde":"Starten"}</button>`;return}
+ const q=t.q,w=q.w,ans=q.de?w.t:w.d,fb=t.fb;
+ A.innerHTML=top(`Test ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?"Deutsch":"Türkçe"}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?"<small>Gold!</small>":""}`:`<div class="bad">Richtig: ${esc(ans)}</div>`):""}</div>`+
+ (fb&&!fb.ok?`<button class="p" data-a="tnext">Weiter</button>`:fb?"":`${q.de?`<div class="ch">${[..."çğıöşü"].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div>`:""}<input class="t" id="in" placeholder="Antwort" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="er" class="bad" style="min-height:1.4em"></div><button class="p" data-a="check">Prüfen</button>`);
+ const i=$("#in");if(i){i.focus();i.onkeydown=e=>{if(e.key=="Enter")check()}}
+}
+function check(){const t=V.t,q=t.q,w=q.w,v=$("#in").value;
+ if(!v.trim()){$("#er").textContent="Gib eine Antwort ein";return}
+ const tgt=(q.de?w.t:w.d).split("/"),de=!q.de,a=norm(v,de);
+ const hit=tgt.some(x=>norm(x,de)==a),near=!hit&&tgt.some(x=>fold(norm(x,de))==fold(a)),s=st(w.i);
+ if(hit||near){const was=isG(w.i);s.o++;t.ok++;t.fb={ok:true,note:near?"Richtig: "+(q.de?w.t:w.d):"",gold:!was&&isG(w.i)};setTimeout(tnext,near?1800:1000)}
+ else{s.b++;t.fb={ok:false}}
+ save();test()}
+function tnext(){const t=V.t;if(V.scr!="test"||!t.fb)return;t.n++;if(t.n>=ROUND)t.done=true;else pick();test()}
+
+document.addEventListener("pointerdown",e=>{if(e.target.closest("[data-a=ch]"))e.preventDefault()});
+document.addEventListener("input",e=>{if(e.target.id=="q"){V.q=e.target.value;list()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const d=b.dataset,a=d.a;
+ if(a=="go"){V.scr=d.v;if(d.v=="learn")nextLearn();if(d.v=="test")V.t=null;render()}
+ else if(a=="dir"){V.dir=d.d;if(V.scr=="learn")nextLearn();render()}
+ else if(a=="flip"){V.flip=!V.flip;render()}
+ else if(a=="skip"){nextLearn();render()}
+ else if(a=="learned"){S.l[V.c.w.i]=Date.now();st(V.c.w.i);save();nextLearn();render()}
+ else if(a=="start"){V.t={n:0,ok:0,done:false};pick();test()}
+ else if(a=="check")check();
+ else if(a=="tnext")tnext();
+ else if(a=="ch"){const i=$("#in");i.value+=d.c;i.focus()}
+ else if(a=="open"){V.scr="detail";V.id=+d.id;render()}
+});
+render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
