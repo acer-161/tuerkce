@@ -41,7 +41,7 @@ input.t{width:100%;padding:14px;border-radius:12px;border:1px solid var(--ln);ba
 .ok{width:64px;height:64px;border-radius:50%;background:var(--gr);color:var(--grt);font-size:36px;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 .flash{animation:fl .8s}@keyframes fl{0%,60%{background:var(--gr)}}
-.bad{color:var(--rd)}.df{font-size:20px}.x{color:var(--rd);font-weight:700;text-decoration:underline}
+.bad{color:var(--rd)}.df{font-size:28px;font-family:Georgia,serif}.x{color:var(--rd);font-weight:700;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="app"></div>
 <script src="words.js"></script>
@@ -101,7 +101,7 @@ function test(){
  const t=V.t;
  if(!t||t.done){A.innerHTML=hd(L("test"))+chips()+(t&&t.done?`<div class="card" style="cursor:default"><div class="w">${t.ok} ${L("of")} ${ROUND}</div><small>${L("done")}</small></div>`:`<div class="card" style="cursor:default"><div class="w">${ROUND} ${L("qs")}</div><small>${L("hint")}</small></div>`)+`<button class="p" data-a="start">${t&&t.done?L("again"):L("start")}</button>`;return}
  const q=t.q,w=q.w,ans=q.de?w.t:w.d,fb=t.fb;
- A.innerHTML=hd(`${L("test")} ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?`<small>${L("gold")}!</small>`:""}`:`<div class="df">${L("yours")}: ${fb.u}</div><div class="df">${L("correct")}: ${fb.t}</div>`):""}</div>`+
+ A.innerHTML=hd(`${L("test")} ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?`<small>${L("gold")}!</small>`:""}`:`<div class="df">${fb.t}</div>`):""}</div>`+
  (fb&&!fb.ok?`<button class="p" data-a="tnext">${L("next")}</button>`:fb?"":`${`<div class="ch">${[...(q.de?"çğıöşü":"äöüß")].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div>`}<input class="t" id="in" placeholder="${L("answer")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="er" class="bad" style="min-height:1.4em"></div><button class="p" data-a="check">${L("check")}</button>`);
  const i=$("#in");if(i){i.focus();i.onkeydown=e=>{if(e.key=="Enter")check()}}
 }
