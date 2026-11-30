@@ -676,4 +676,267 @@ yanılmak|sich irren|yanıl
 kabul etmek|akzeptieren|kabul ed
 izin vermek|erlauben|izin ver
 bırakmak|lassen|bırak
-etmek|tun|ed`;
+etmek|tun|ed
+kaç yaşındasın|wie alt bist du
+nerelisin|woher kommst du
+memnun oldum|freut mich
+nasılsınız|wie geht es Ihnen
+ne haber|was gibt's Neues
+ne kadar|wie viel
+çok teşekkürler|vielen Dank
+bir dakika|einen Moment
+sorun değil|kein Problem
+anladım|ich habe verstanden
+şerefe|Prost
+iyi şanslar|viel Glück
+kolay gelsin|frohes Schaffen
+sağlık olsun|macht nichts
+alışveriş|Einkaufen
+indirim|Rabatt
+kasa|Kasse
+poşet|Tüte
+para üstü|Wechselgeld
+nakit|Bargeld
+kredi kartı|Kreditkarte
+fiş|Kassenbon
+ürün|Produkt
+beden|Größe (Kleidung)
+sepet|Korb
+fırın|Bäckerei
+kasap|Metzger
+manav|Obst- und Gemüsehändler
+bakkal|Krämerladen
+çarşı|Basar
+alışveriş merkezi|Einkaufszentrum
+toplantı|Besprechung
+sözleşme|Vertrag
+başvuru|Bewerbung
+ödev|Hausaufgabe
+tahta|Tafel
+teneffüs|Pause
+üniversite|Universität
+not|Note
+meslek|Beruf
+hemşire|Krankenschwester
+avukat|Anwalt
+aşçı|Koch
+berber|Friseur
+çiftçi|Bauer
+şoför|Fahrer
+terzi|Schneider
+sanatçı|Künstler
+yazar|Autor
+gazeteci|Journalist
+müdür|Direktor
+fırıncı|Bäcker
+internet|Internet
+şifre|Passwort
+e-posta|E-Mail
+ekran|Bildschirm
+tuş|Taste
+pil|Batterie
+kamera|Kamera
+gazete|Zeitung
+dergi|Zeitschrift
+kanal|Kanal
+program|Programm
+uygulama|App
+arama|Anruf
+spor|Sport
+futbol|Fußball
+top|Ball
+maç|Spiel (Wettkampf)
+takım|Mannschaft
+dans|Tanz
+hobi|Hobby
+kamp|Camping
+sevgi|Zuneigung
+nefret|Hass
+kıskanç|eifersüchtig
+heyecanlı|aufgeregt
+şaşkın|überrascht
+sinirli|wütend
+rahat|bequem
+memnun|zufrieden
+utangaç|schüchtern
+cesur|mutig
+nazik|höflich
+cömert|großzügig
+dürüst|ehrlich
+tembel|faul
+çalışkan|fleißig
+sabırlı|geduldig
+neşeli|fröhlich
+yalnızlık|Einsamkeit
+mutluluk|Glücksgefühl
+tencere|Topf
+tava|Pfanne
+ocak|Herd
+tepsi|Tablett
+yastık|Kissen
+battaniye|Decke
+çarşaf|Bettlaken
+dolap|Schrank
+çekmece|Schublade
+ayna|Spiegel
+merdiven|Treppe
+asansör|Aufzug
+balkon|Balkon
+kira|Miete
+ev sahibi|Vermieter
+fatura|Rechnung (Strom)
+elektrik|Strom
+çamaşır|Wäsche
+süpürge|Staubsauger
+bulaşık|Geschirr
+dalga|Welle
+ada|Insel
+çöl|Wüste
+tepe|Hügel
+yaprak|Blatt
+gül|Rose
+mevsim|Jahreszeit
+fırtına|Sturm
+sis|Nebel
+buz|Eis (gefroren)
+yıldırım|Blitz
+gökyüzü|Himmel
+arı|Biene
+kelebek|Schmetterling
+fare|Maus
+tavşan|Hase
+kurt|Wolf
+ayı|Bär
+aslan|Löwe
+maymun|Affe
+yılan|Schlange
+ördek|Ente
+kaz|Gans
+horoz|Hahn
+keçi|Ziege
+eşek|Esel
+deve|Kamel
+fil|Elefant
+böcek|Käfer
+sinek|Fliege
+kıyma|Hackfleisch
+sucuk|Knoblauchwurst
+zeytin|Olive
+fındık|Haselnuss
+ceviz|Walnuss
+badem|Mandel
+fasulye|Bohne
+mercimek|Linse
+nohut|Kichererbse
+bulgur|Bulgur
+yoğurt|Joghurt
+ayran|Ayran
+simit|Sesamkringel
+pide|Fladenbrot
+börek|Blätterteiggebäck
+kebap|Kebab
+köfte|Frikadelle
+baklava|Baklava
+lokum|Türkischer Honig
+reçel|Marmelade
+kayısı|Aprikose
+şeftali|Pfirsich
+armut|Birne
+kiraz|Kirsche
+karpuz|Wassermelone
+kavun|Zuckermelone
+nar|Granatapfel
+incir|Feige
+patlıcan|Aubergine
+kabak|Kürbis
+ıspanak|Spinat
+mısır|Mais
+mantar|Pilz
+lahana|Kohl
+marul|Kopfsalat
+maydanoz|Petersilie
+nane|Minze
+sirke|Essig
+baharat|Gewürz
+maden suyu|Mineralwasser
+gazoz|Limonade
+içecek|Getränk
+yiyecek|Lebensmittel
+öğün|Mahlzeit
+gündüz|tagsüber
+günlük|täglich
+her gün|jeden Tag
+her zaman|jederzeit
+ara sıra|ab und zu
+geçen hafta|letzte Woche
+gelecek hafta|nächste Woche
+geçen yıl|letztes Jahr
+bu yıl|dieses Jahr
+bu sabah|heute Morgen
+bu akşam|heute Abend
+bu gece|heute Nacht
+öbür gün|übermorgen
+evvelki gün|vorgestern
+şu an|im Moment
+sürekli|ständig
+ancak|erst/jedoch
+bu yüzden|deshalb
+sevinmek|sich freuen|sevin
+yaklaşmak|sich nähern|yaklaş
+yetişmek|erreichen|yetiş
+kaçmak|fliehen|kaç
+saklamak|verstecken|sakla
+taşımak|tragen|taşı
+kaldırmak|hochheben|kaldır
+indirmek|herunterlassen|indir
+çevirmek|übersetzen|çevir
+bağlamak|binden|bağla
+çözmek|lösen|çöz
+bozmak|kaputt machen|boz
+tamir etmek|reparieren|tamir ed
+kurmak|aufbauen|kur
+kurtarmak|retten|kurtar
+korumak|schützen|koru
+ayırmak|trennen|ayır
+karıştırmak|mischen|karıştır
+dökmek|schütten|dök
+sıkmak|drücken|sık
+silmek|abwischen|sil
+süpürmek|fegen|süpür
+ütülemek|bügeln|ütüle
+dikmek|nähen|dik
+boyamak|streichen|boya
+çizmek|zeichnen|çiz
+imzalamak|unterschreiben|imzala
+göndermek|senden|gönder
+davet etmek|einladen|davet ed
+kutlamak|feiern|kutla
+dilemek|wünschen|dile
+üzülmek|traurig sein|üzül
+şaşırmak|sich wundern|şaşır
+gülümsemek|lächeln|gülümse
+bağırmak|schreien|bağır
+öpmek|küssen|öp
+sarılmak|umarmen|sarıl
+tanımak|kennen|tanı
+tekrarlamak|wiederholen|tekrarla
+yetmek|reichen|yet
+gerekmek|nötig sein|gerek
+uğramak|vorbeischauen|uğra
+vazgeçmek|aufgeben|vazgeç
+terlemek|schwitzen|terle
+hapşırmak|niesen|hapşır
+öksürmek|husten|öksür
+nefes almak|atmen|nefes al
+iyileşmek|gesund werden|iyileş
+hastalanmak|krank werden|hastalan
+ağrımak|wehtun|ağrı
+balık tutmak|angeln|balık tut
+yemek yapmak|kochen (Essen machen)|yemek yap
+müzik dinlemek|Musik hören|müzik dinle
+kitap okumak|ein Buch lesen|kitap oku
+film izlemek|einen Film schauen|film izle
+resim çizmek|ein Bild zeichnen|resim çiz
+dans etmek|tanzen|dans ed
+spor yapmak|Sport treiben|spor yap
+alışveriş yapmak|einkaufen|alışveriş yap`;

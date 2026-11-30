@@ -41,7 +41,7 @@ input.t{width:100%;padding:14px;border-radius:12px;border:1px solid var(--ln);ba
 .ok{width:64px;height:64px;border-radius:50%;background:var(--gr);color:var(--grt);font-size:36px;display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 .flash{animation:fl .8s}@keyframes fl{0%,60%{background:var(--gr)}}
-.bad{color:var(--rd)}
+.bad{color:var(--rd)}.df{font-size:20px}.x{color:var(--rd);font-weight:700;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="app"></div>
 <script src="words.js"></script>
@@ -50,8 +50,8 @@ const GOLD_AT=2,ROUND=10;
 const W=RAW.trim().split("\n").map((l,i)=>{const[t,d,v]=l.split("|");return{i,t,d,v}});
 let S;try{S=JSON.parse(localStorage.getItem("tr1"))}catch(e){}
 S=S||{l:{},s:{}};
-const T={de:{back:"Zurück",prog:(n,m,g)=>`${n} von ${m} gelernt · ${g} Gold`,learn:"Lernen",test:"Test",reg:"Register",search:"Suchen",word:"Wort",gold:"Gold",learnedS:"Gelernt",notyet:"Noch nicht gelernt",right:"richtig",wrong:"falsch",alldone:"Alles gelernt",alldone2:"Im Test kannst du die Wörter jetzt festigen.",de:"Deutsch",tr:"Türkçe",mix:"Gemischt",tap:"Tippen zum Umdrehen",next:"Weiter",learnedB:"Gelernt",nothing:"Noch nichts zu testen",nothing2:"Markiere zuerst Wörter im Lernen als gelernt.",qs:"Fragen",hint:"Gelernte Wörter, schwache öfter.",of:"von",done:"Runde beendet",again:"Neue Runde",start:"Starten",correct:"Richtig",answer:"Antwort",check:"Prüfen",enter:"Gib eine Antwort ein",pres:"Gegenwart",ui:"Türkçe arayüz"},
-tr:{back:"Geri",prog:(n,m,g)=>`${m} kelimeden ${n} tanesi öğrenildi · ${g} altın`,learn:"Öğren",test:"Test",reg:"Liste",search:"Ara",word:"Kelime",gold:"Altın",learnedS:"Öğrenildi",notyet:"Henüz öğrenilmedi",right:"doğru",wrong:"yanlış",alldone:"Hepsi öğrenildi",alldone2:"Şimdi testte kelimeleri pekiştirebilirsin.",de:"Almanca",tr:"Türkçe",mix:"Karışık",tap:"Çevirmek için dokun",next:"Devam",learnedB:"Öğrendim",nothing:"Henüz test edilecek bir şey yok",nothing2:"Önce Öğren bölümünde kelimeleri öğrenildi olarak işaretle.",qs:"soru",hint:"Öğrenilen kelimeler, zayıf olanlar daha sık.",of:"/",done:"Tur bitti",again:"Yeni tur",start:"Başla",correct:"Doğru",answer:"Cevap",check:"Kontrol et",enter:"Bir cevap yaz",pres:"Şimdiki zaman",ui:"Deutsche Oberfläche"}};
+const T={de:{back:"Zurück",prog:(n,m,g)=>`${n} von ${m} gelernt · ${g} Gold`,learn:"Lernen",test:"Test",reg:"Register",search:"Suchen",word:"Wort",gold:"Gold",learnedS:"Gelernt",notyet:"Noch nicht gelernt",right:"richtig",wrong:"falsch",alldone:"Alles gelernt",alldone2:"Im Test kannst du die Wörter jetzt festigen.",de:"Deutsch",tr:"Türkçe",mix:"Gemischt",tap:"Tippen zum Umdrehen",next:"Weiter",learnedB:"Gelernt",nothing:"Noch nichts zu testen",nothing2:"Markiere zuerst Wörter im Lernen als gelernt.",qs:"Fragen",hint:"Gelernte Wörter, schwache öfter.",of:"von",done:"Runde beendet",again:"Neue Runde",start:"Starten",correct:"Richtig",answer:"Antwort",check:"Prüfen",enter:"Gib eine Antwort ein",yours:"Deine Antwort",pres:"Gegenwart",ui:"Türkçe arayüz"},
+tr:{back:"Geri",prog:(n,m,g)=>`${m} kelimeden ${n} tanesi öğrenildi · ${g} altın`,learn:"Öğren",test:"Test",reg:"Liste",search:"Ara",word:"Kelime",gold:"Altın",learnedS:"Öğrenildi",notyet:"Henüz öğrenilmedi",right:"doğru",wrong:"yanlış",alldone:"Hepsi öğrenildi",alldone2:"Şimdi testte kelimeleri pekiştirebilirsin.",de:"Almanca",tr:"Türkçe",mix:"Karışık",tap:"Çevirmek için dokun",next:"Devam",learnedB:"Öğrendim",nothing:"Henüz test edilecek bir şey yok",nothing2:"Önce Öğren bölümünde kelimeleri öğrenildi olarak işaretle.",qs:"soru",hint:"Öğrenilen kelimeler, zayıf olanlar daha sık.",of:"/",done:"Tur bitti",again:"Yeni tur",start:"Başla",correct:"Doğru",answer:"Cevap",check:"Kontrol et",enter:"Bir cevap yaz",yours:"Cevabın",pres:"Şimdiki zaman",ui:"Deutsche Oberfläche"}};
 const ui=()=>S.ui||((navigator.language||"").startsWith("tr")?"tr":"de"),L=k=>T[ui()][k];
 const save=()=>{try{localStorage.setItem("tr1",JSON.stringify(S))}catch(e){}};
 const st=i=>S.s[i]||(S.s[i]={o:0,b:0});
@@ -101,16 +101,26 @@ function test(){
  const t=V.t;
  if(!t||t.done){A.innerHTML=hd(L("test"))+chips()+(t&&t.done?`<div class="card" style="cursor:default"><div class="w">${t.ok} ${L("of")} ${ROUND}</div><small>${L("done")}</small></div>`:`<div class="card" style="cursor:default"><div class="w">${ROUND} ${L("qs")}</div><small>${L("hint")}</small></div>`)+`<button class="p" data-a="start">${t&&t.done?L("again"):L("start")}</button>`;return}
  const q=t.q,w=q.w,ans=q.de?w.t:w.d,fb=t.fb;
- A.innerHTML=hd(`${L("test")} ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?`<small>${L("gold")}!</small>`:""}`:`<div class="bad">${L("correct")}: ${esc(ans)}</div>`):""}</div>`+
+ A.innerHTML=hd(`${L("test")} ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?`<small>${L("gold")}!</small>`:""}`:`<div class="df">${L("yours")}: ${fb.u}</div><div class="df">${L("correct")}: ${fb.t}</div>`):""}</div>`+
  (fb&&!fb.ok?`<button class="p" data-a="tnext">${L("next")}</button>`:fb?"":`${`<div class="ch">${[...(q.de?"çğıöşü":"äöüß")].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div>`}<input class="t" id="in" placeholder="${L("answer")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="er" class="bad" style="min-height:1.4em"></div><button class="p" data-a="check">${L("check")}</button>`);
  const i=$("#in");if(i){i.focus();i.onkeydown=e=>{if(e.key=="Enter")check()}}
 }
+function ed(a,b){a=[...a];b=[...b];const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>{const r=Array(n+1).fill(0);r[0]=i;return r});
+ for(let j=0;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));
+ let i=m,j=n;const ua=[],ub=[];
+ while(i>0||j>0){const e=i>0&&j>0&&a[i-1]==b[j-1];
+  if(i>0&&j>0&&d[i][j]==d[i-1][j-1]+(e?0:1)){ua.push([a[i-1],e]);ub.push([b[j-1],e]);i--;j--}
+  else if(i>0&&d[i][j]==d[i-1][j]+1){ua.push([a[i-1],0]);i--}
+  else{ub.push([b[j-1],0]);j--}}
+ const f=x=>x.reverse().map(([c,o])=>o?esc(c):`<span class="x">${esc(c)}</span>`).join("");
+ return{d:d[m][n],u:f(ua),t:f(ub)}}
 function check(){const t=V.t,q=t.q,w=q.w,v=$("#in").value;
  if(!v.trim()){$("#er").textContent=L("enter");return}
  const tgt=(q.de?w.t:w.d).split("/"),de=!q.de,a=norm(v,de);
  const hit=tgt.some(x=>norm(x,de)==a),near=!hit&&tgt.some(x=>fold(norm(x,de))==fold(a)),s=st(w.i);
  if(hit||near){const was=isG(w.i);s.o++;t.ok++;t.fb={ok:true,note:near?L("correct")+": "+(q.de?w.t:w.d):"",gold:!was&&isG(w.i)};setTimeout(tnext,near?1800:1000)}
- else{s.b++;t.fb={ok:false}}
+ else{s.b++;const m=tgt.map(x=>ed(a,norm(x,de))).sort((p,q)=>p.d-q.d)[0];t.fb={ok:false,u:m.u,t:m.t}}
  save();test()}
 function tnext(){const t=V.t;if(V.scr!="test"||!t.fb)return;t.n++;if(t.n>=ROUND)t.done=true;else pick();test()}
 
