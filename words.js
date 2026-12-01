@@ -16,9 +16,9 @@ nasılsın|Wie geht's?
 iyiyim|mir geht's gut
 ben|ich
 sen|du
-o|er/sie/es
+o|er, sie, es
 biz|wir
-siz|ihr/Sie
+siz|ihr, Sie
 onlar|sie (Plural)
 ne|was
 kim|wer
@@ -40,7 +40,7 @@ sekiz|acht
 dokuz|neun
 on|zehn
 yirmi|zwanzig
-yüz|hundert
+yüz|hundert, Gesicht, schwimm
 bugün|heute
 yarın|morgen
 dün|gestern
@@ -50,9 +50,9 @@ akşam|Abend
 gece|Nacht
 gün|Tag
 hafta|Woche
-ay|Monat
+ay|Monat, Mond
 yıl|Jahr
-saat|Uhr/Stunde
+saat|Uhr, Stunde
 anne|Mutter
 baba|Vater
 kardeş|Geschwister
@@ -67,7 +67,7 @@ ekmek|Brot
 süt|Milch
 çay|Tee
 kahve|Kaffee
-yemek|Essen
+yemek|Essen|ye
 et|Fleisch
 elma|Apfel
 ev|Haus
@@ -89,9 +89,9 @@ kötü|schlecht
 güzel|schön
 yeni|neu
 eski|alt
-sıcak|warm/heiß
+sıcak|warm, heiß
 soğuk|kalt
-çok|viel/sehr
+çok|viel, sehr
 az|wenig
 hızlı|schnell
 yavaş|langsam
@@ -110,15 +110,14 @@ yok|es gibt nicht
 gelmek|kommen|gel
 gitmek|gehen|gid
 yapmak|machen|yap
-olmak|sein/werden|ol
+olmak|sein, werden|ol
 istemek|wollen|iste
 bilmek|wissen|bil
 görmek|sehen|gör
 vermek|geben|ver
-almak|nehmen/kaufen|al
-yemek|essen|ye
+almak|nehmen, kaufen|al
 içmek|trinken|iç
-sevmek|lieben/mögen|sev
+sevmek|lieben, mögen|sev
 okumak|lesen|oku
 yazmak|schreiben|yaz
 konuşmak|sprechen|konuş
@@ -141,7 +140,7 @@ yardım|Hilfe
 anlamadım|ich habe nicht verstanden
 bilmiyorum|ich weiß nicht
 adın ne|wie heißt du
-bu|dieser/dies
+bu|dieser, dies
 şu|jener
 her|jeder
 her şey|alles
@@ -164,7 +163,7 @@ altmış|sechzig
 yetmiş|siebzig
 seksen|achtzig
 doksan|neunzig
-bin|tausend
+bin|tausend, steig ein
 sıfır|null
 ilk|erster
 son|letzter
@@ -175,9 +174,9 @@ salı|Dienstag
 perşembe|Donnerstag
 cuma|Freitag
 cumartesi|Samstag
-pazar|Sonntag
+pazar|Sonntag, Markt
 hafta sonu|Wochenende
-ocak|Januar
+ocak|Januar, Herd
 şubat|Februar
 mart|März
 nisan|April
@@ -190,7 +189,7 @@ ekim|Oktober
 kasım|November
 aralık|Dezember
 ilkbahar|Frühling
-yaz|Sommer
+yaz|Sommer, schreib
 sonbahar|Herbst
 kış|Winter
 öğle|Mittag
@@ -198,14 +197,14 @@ dakika|Minute
 saniye|Sekunde
 zaman|Zeit
 erken|früh
-geç|spät
+geç|spät, geh vorbei
 önce|vorher
 sonra|danach
 hemen|sofort
 yakında|bald
 tarih|Datum
 oğul|Sohn
-kız|Mädchen/Tochter
+kız|Mädchen, Tochter
 abi|älterer Bruder
 abla|ältere Schwester
 erkek kardeş|Bruder
@@ -219,7 +218,7 @@ bebek|Baby
 komşu|Nachbar
 misafir|Gast
 öğretmen|Lehrer
-öğrenci|Schüler/Student
+öğrenci|Schüler, Student
 doktor|Arzt
 hasta|krank
 patron|Chef
@@ -243,10 +242,10 @@ sırt|Rücken
 karın|Bauch
 kalp|Herz
 boyun|Hals
-dil|Sprache/Zunge
+dil|Sprache, Zunge
 kan|Blut
 ağrı|Schmerz
-ateş|Fieber/Feuer
+ateş|Fieber, Feuer
 sağlık|Gesundheit
 peynir|Käse
 yumurta|Ei
@@ -275,8 +274,8 @@ limon|Zitrone
 kahvaltı|Frühstück
 öğle yemeği|Mittagessen
 akşam yemeği|Abendessen
-tatlı|süß/Dessert
-yağ|Öl/Fett
+tatlı|süß, Dessert
+yağ|Öl, Fett
 un|Mehl
 meyve suyu|Saft
 bira|Bier
@@ -293,10 +292,10 @@ bıçak|Messer
 şişe|Flasche
 lokanta|Restaurant
 hesap|Rechnung
-aç|hungrig
+aç|hungrig, öffne
 tok|satt
 lezzetli|lecker
-acı|scharf/bitter
+acı|scharf, bitter
 ekşi|sauer
 tuzlu|salzig
 banyo|Badezimmer
@@ -389,7 +388,7 @@ alt|unten
 ön|vorne
 arka|hinten
 dış|außen
-yan|Seite
+yan|Seite, brenne
 orta|Mitte
 köşe|Ecke
 karşı|gegenüber
@@ -414,7 +413,7 @@ hayvan|Tier
 köpek|Hund
 kedi|Katze
 kuş|Vogel
-at|Pferd
+at|Pferd, wirf
 inek|Kuh
 koyun|Schaf
 taş|Stein
@@ -563,7 +562,7 @@ gibi|wie (Vergleich)
 kadar|so viel wie
 sadece|nur
 bile|sogar
-de|auch
+de|auch, sag
 ayrıca|außerdem
 fakat|jedoch
 eğer|wenn
@@ -771,7 +770,6 @@ yalnızlık|Einsamkeit
 mutluluk|Glücksgefühl
 tencere|Topf
 tava|Pfanne
-ocak|Herd
 tepsi|Tablett
 yastık|Kissen
 battaniye|Decke
@@ -794,7 +792,7 @@ ada|Insel
 çöl|Wüste
 tepe|Hügel
 yaprak|Blatt
-gül|Rose
+gül|Rose, lach
 mevsim|Jahreszeit
 fırtına|Sturm
 sis|Nebel
@@ -811,7 +809,7 @@ aslan|Löwe
 maymun|Affe
 yılan|Schlange
 ördek|Ente
-kaz|Gans
+kaz|Gans, grab
 horoz|Hahn
 keçi|Ziege
 eşek|Esel
@@ -879,7 +877,7 @@ bu gece|heute Nacht
 evvelki gün|vorgestern
 şu an|im Moment
 sürekli|ständig
-ancak|erst/jedoch
+ancak|erst, jedoch
 bu yüzden|deshalb
 sevinmek|sich freuen|sevin
 yaklaşmak|sich nähern|yaklaş
@@ -939,4 +937,291 @@ film izlemek|einen Film schauen|film izle
 resim çizmek|ein Bild zeichnen|resim çiz
 dans etmek|tanzen|dans ed
 spor yapmak|Sport treiben|spor yap
-alışveriş yapmak|einkaufen|alışveriş yap`;
+alışveriş yapmak|einkaufen|alışveriş yap
+ara|Pause, such
+kır|Feld, brich
+tat|Geschmack, koste
+al|nimm, hellrot
+gel|komm
+git|geh
+ver|gib
+yap|mach
+gör|sieh
+bak|schau
+dur|halt
+kal|bleib
+ye|iss
+iç|trink, innen
+otur|setz dich
+sor|frag
+söyle|sag
+bekle|warte
+oku|lies, Pfeil
+say|zähl
+sat|verkauf
+çek|zieh
+yat|leg dich hin
+koş|renn
+sev|lieb
+bil|wisse
+çık|geh raus
+gir|tritt ein
+dinle|hör zu
+ol|sei
+sür|fahr
+tut|halte
+bul|finde
+on bir|elf
+on iki|zwölf
+on üç|dreizehn
+on dört|vierzehn
+on beş|fünfzehn
+on altı|sechzehn
+on yedi|siebzehn
+on sekiz|achtzehn
+on dokuz|neunzehn
+iki yüz|zweihundert
+beş yüz|fünfhundert
+milyon|Million
+ikinci|zweiter
+üçüncü|dritter
+dördüncü|vierter
+beşinci|fünfter
+çift|Paar
+yüzde|Prozent
+çeyrek|Viertel
+buçuk|halb (Uhrzeit)
+metre|Meter
+kilometre|Kilometer
+kilo|Kilo
+gram|Gramm
+litre|Liter
+santim|Zentimeter
+derece|Grad
+yarın sabah|morgen früh
+dün akşam|gestern Abend
+doğum günü|Geburtstag
+bayram|Feiertag
+yılbaşı|Silvester
+sabahleyin|morgens
+geceleyin|nachts
+şimdilik|vorerst
+bir daha|noch einmal
+ilk önce|zuerst
+sonunda|am Ende
+yavaşça|langsam
+dikkatlice|vorsichtig
+kesinlikle|bestimmt
+muhtemelen|wahrscheinlich
+genellikle|normalerweise
+ayrı|getrennt
+neredeyse|fast
+tamamen|völlig
+yaklaşık|ungefähr
+aşağı|nach unten
+yukarı|nach oben
+ileri|vorwärts
+geri|zurück
+içeri|hinein
+dışarı|hinaus
+her yerde|überall
+hiçbir yerde|nirgends
+bir yerde|irgendwo
+nereden|woher
+kimin|wessen
+hangisi|welches
+niçin|wozu
+bozuk|kaputt
+sağlam|stabil
+eksik|fehlend
+tam|vollständig
+çıplak|nackt
+parlak|hell
+karanlık|dunkel
+canlı|lebendig
+ölü|tot
+ılık|lauwarm
+serin|kühl
+nemli|feucht
+karmaşık|kompliziert
+ünlü|berühmt
+popüler|beliebt
+gerekli|erforderlich
+yararlı|nützlich
+zararlı|schädlich
+tuhaf|seltsam
+garip|merkwürdig
+nadir|selten
+yeterli|ausreichend
+sabit|fest
+esnek|flexibel
+hoş|angenehm
+berbat|furchtbar
+harika|großartig
+mükemmel|perfekt
+korkunç|schrecklich
+sevimli|niedlich
+çirkin|hässlich
+yakışıklı|gutaussehend
+kalabalık|überfüllt
+gevşek|locker
+düzgün|ordentlich
+dağınık|unordentlich
+gümüş|Silber
+altın|Gold (Metall)
+lacivert|dunkelblau
+demir|Eisen
+çelik|Stahl
+cam|Glas (Material)
+plastik|Plastik
+ahşap|Holz
+kumaş|Stoff
+deri|Leder, Haut
+pamuk|Baumwolle
+yün|Wolle
+kum|Sand
+çamur|Schlamm
+duman|Rauch
+kül|Asche
+çene|Kinn
+dudak|Lippe
+kaş|Augenbraue
+omuz|Schulter
+dirsek|Ellbogen
+diz|Knie
+tırnak|Nagel
+kemik|Knochen
+kas|Muskel
+mide|Magen
+beyin|Gehirn
+ruh|Seele
+nefes|Atem
+öksürük|Husten
+nezle|Schnupfen
+grip|Grippe
+baş ağrısı|Kopfschmerzen
+diş ağrısı|Zahnschmerzen
+ilaç|Medikament
+hap|Tablette
+tedavi|Behandlung
+randevu|Termin
+sigara|Zigarette
+köprü|Brücke
+meydan|Platz
+mahalle|Viertel
+cadde|Hauptstraße
+trafik|Verkehr
+kaldırım|Bürgersteig
+sınır|Grenze
+kale|Burg
+saray|Palast
+çeşme|Brunnen
+tuvalet|Toilette
+çıkış|Ausgang
+giriş|Eingang
+kat|Stockwerk
+paket|Paket
+zarf|Umschlag
+pul|Briefmarke
+istek|Wunsch
+plan|Plan
+deneyim|Erfahrung
+bilgi|Wissen
+yetenek|Talent
+başarı|Erfolg
+arkadaşlık|Freundschaft
+evlilik|Ehe
+düğün|Hochzeit
+doğum|Geburt
+çocukluk|Kindheit
+gençlik|Jugend
+gelecek|Zukunft
+geçmiş|Vergangenheit
+anı|Erinnerung
+hayal|Vorstellung
+şekil|Form
+boyut|Größe
+ağırlık|Gewicht
+hız|Geschwindigkeit
+mesafe|Entfernung
+süre|Dauer
+sıra|Reihenfolge
+liste|Liste
+borç|Schulden
+hediye|Geschenk
+kutu|Schachtel
+torba|Beutel
+ip|Seil
+iğne|Nadel
+makas|Schere
+çekiç|Hammer
+mum|Kerze
+şemsiye|Regenschirm
+kemer|Gürtel
+eldiven|Handschuh
+atkı|Schal
+bot|Stiefel
+terlik|Hausschuh
+mayo|Badeanzug
+pijama|Schlafanzug
+fermuar|Reißverschluss
+ilgilenmek|sich kümmern|ilgilen
+hoşlanmak|mögen|hoşlan
+endişelenmek|sich Sorgen machen|endişelen
+merak etmek|neugierig sein|merak ed
+hayal etmek|sich vorstellen|hayal ed
+rüya görmek|träumen|rüya gör
+geç kalmak|zu spät kommen|geç kal
+acele etmek|sich beeilen|acele ed
+dikkat etmek|aufpassen|dikkat ed
+karşılaşmak|begegnen|karşılaş
+ayrılmak|sich trennen|ayrıl
+ilerlemek|vorankommen|ilerle
+geri dönmek|zurückkommen|geri dön
+geri vermek|zurückgeben|geri ver
+ödünç almak|ausleihen|ödünç al
+ödünç vermek|verleihen|ödünç ver
+fark etmek|bemerken|fark ed
+karşılaştırmak|vergleichen|karşılaştır
+anlaşmak|sich einigen|anlaş
+tartışmak|diskutieren|tartış
+reddetmek|ablehnen|redded
+hatırlatmak|erinnern|hatırlat
+katılmak|teilnehmen|katıl
+ayarlamak|einstellen|ayarla
+açıklamak|erklären|açıkla
+takmak|anbringen|tak
+sallamak|schütteln|salla
+dokunmak|berühren|dokun
+koklamak|riechen|kokla
+tatmak|schmecken|tat
+kokmak|stinken|kok
+parlamak|glänzen|parla
+solmak|verwelken|sol
+kurumak|trocknen|kuru
+ısınmak|warm werden|ısın
+soğumak|kalt werden|soğu
+yanmak|brennen|yan
+batmak|sinken|bat
+düşmek|fallen|düş
+çarpmak|stoßen|çarp
+vurmak|schlagen|vur
+kavga etmek|streiten|kavga ed
+barışmak|sich versöhnen|barış
+yalan söylemek|lügen|yalan söyle
+güvenmek|vertrauen|güven
+kaybolmak|sich verirren|kaybol
+bulunmak|sich befinden|bulun
+eğilmek|sich bücken|eğil
+zıplamak|springen|zıpla
+tırmanmak|klettern|tırman
+kaymak|rutschen|kay
+soğutmak|kühlen|soğut
+ısıtmak|erwärmen|ısıt
+ıslatmak|nass machen|ıslat
+kızartmak|braten|kızart
+haşlamak|kochen (im Wasser)|haşla
+doğramak|zerkleinern|doğra
+yoğurmak|kneten|yoğur
+pişmek|gar werden|piş
+dolaşmak|herumlaufen|dolaş`;

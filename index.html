@@ -47,15 +47,15 @@ input.t{width:100%;padding:14px;border-radius:12px;border:1px solid var(--ln);ba
 <script src="words.js"></script>
 <script>
 const GOLD_AT=2,ROUND=10;
-const W=RAW.trim().split("\n").map((l,i)=>{const[t,d,v]=l.split("|");return{i,t,d,v}});
-let S;try{S=JSON.parse(localStorage.getItem("tr1"))}catch(e){}
+const W=RAW.trim().split("\n").map((l,i)=>{const[t,d,v]=l.split("|");return{i,t,d,v,m:d.split(/\s*[\/,]\s*/)}});
+let S;try{S=JSON.parse(localStorage.getItem("tr2"))}catch(e){}
 S=S||{l:{},s:{}};
-const T={de:{back:"Zurück",prog:(n,m,g)=>`${n} von ${m} gelernt · ${g} Gold`,learn:"Lernen",test:"Test",reg:"Register",search:"Suchen",word:"Wort",gold:"Gold",learnedS:"Gelernt",notyet:"Noch nicht gelernt",right:"richtig",wrong:"falsch",alldone:"Alles gelernt",alldone2:"Im Test kannst du die Wörter jetzt festigen.",de:"Deutsch",tr:"Türkçe",mix:"Gemischt",tap:"Tippen zum Umdrehen",next:"Weiter",learnedB:"Gelernt",nothing:"Noch nichts zu testen",nothing2:"Markiere zuerst Wörter im Lernen als gelernt.",qs:"Fragen",hint:"Gelernte Wörter, schwache öfter.",of:"von",done:"Runde beendet",again:"Neue Runde",start:"Starten",correct:"Richtig",answer:"Antwort",check:"Prüfen",enter:"Gib eine Antwort ein",yours:"Deine Antwort",pres:"Gegenwart",ui:"Türkçe arayüz"},
-tr:{back:"Geri",prog:(n,m,g)=>`${m} kelimeden ${n} tanesi öğrenildi · ${g} altın`,learn:"Öğren",test:"Test",reg:"Liste",search:"Ara",word:"Kelime",gold:"Altın",learnedS:"Öğrenildi",notyet:"Henüz öğrenilmedi",right:"doğru",wrong:"yanlış",alldone:"Hepsi öğrenildi",alldone2:"Şimdi testte kelimeleri pekiştirebilirsin.",de:"Almanca",tr:"Türkçe",mix:"Karışık",tap:"Çevirmek için dokun",next:"Devam",learnedB:"Öğrendim",nothing:"Henüz test edilecek bir şey yok",nothing2:"Önce Öğren bölümünde kelimeleri öğrenildi olarak işaretle.",qs:"soru",hint:"Öğrenilen kelimeler, zayıf olanlar daha sık.",of:"/",done:"Tur bitti",again:"Yeni tur",start:"Başla",correct:"Doğru",answer:"Cevap",check:"Kontrol et",enter:"Bir cevap yaz",yours:"Cevabın",pres:"Şimdiki zaman",ui:"Deutsche Oberfläche"}};
+const T={de:{back:"Zurück",prog:(n,m,g)=>`${n} von ${m} gelernt · ${g} Gold`,learn:"Lernen",test:"Test",reg:"Register",search:"Suchen",word:"Wort",gold:"Gold",learnedS:"Gelernt",notyet:"Noch nicht gelernt",right:"richtig",wrong:"falsch",alldone:"Alles gelernt",alldone2:"Im Test kannst du die Wörter jetzt festigen.",de:"Deutsch",tr:"Türkçe",mix:"Gemischt",tap:"Tippen zum Umdrehen",next:"Weiter",learnedB:"Gelernt",nothing:"Noch nichts zu testen",nothing2:"Markiere zuerst Wörter im Lernen als gelernt.",qs:"Fragen",hint:"Falsche und neu gelernte Wörter",hint2:"Wiederholung älterer Wörter",of:"von",done:"Runde beendet",again:"Neue Runde",start:"Starten",correct:"Richtig",answer:"Antwort",check:"Prüfen",enter:"Gib eine Antwort ein",yours:"Deine Antwort",pres:"Gegenwart",ui:"Türkçe arayüz"},
+tr:{back:"Geri",prog:(n,m,g)=>`${m} kelimeden ${n} tanesi öğrenildi · ${g} altın`,learn:"Öğren",test:"Test",reg:"Liste",search:"Ara",word:"Kelime",gold:"Altın",learnedS:"Öğrenildi",notyet:"Henüz öğrenilmedi",right:"doğru",wrong:"yanlış",alldone:"Hepsi öğrenildi",alldone2:"Şimdi testte kelimeleri pekiştirebilirsin.",de:"Almanca",tr:"Türkçe",mix:"Karışık",tap:"Çevirmek için dokun",next:"Devam",learnedB:"Öğrendim",nothing:"Henüz test edilecek bir şey yok",nothing2:"Önce Öğren bölümünde kelimeleri öğrenildi olarak işaretle.",qs:"soru",hint:"Yanlış ve yeni öğrenilen kelimeler",hint2:"Eski kelimelerin tekrarı",of:"/",done:"Tur bitti",again:"Yeni tur",start:"Başla",correct:"Doğru",answer:"Cevap",check:"Kontrol et",enter:"Bir cevap yaz",yours:"Cevabın",pres:"Şimdiki zaman",ui:"Deutsche Oberfläche"}};
 const ui=()=>S.ui||((navigator.language||"").startsWith("tr")?"tr":"de"),L=k=>T[ui()][k];
-const save=()=>{try{localStorage.setItem("tr1",JSON.stringify(S))}catch(e){}};
-const st=i=>S.s[i]||(S.s[i]={o:0,b:0});
-const isL=i=>!!S.l[i],isG=i=>isL(i)&&st(i).o>=GOLD_AT;
+const save=()=>{try{localStorage.setItem("tr2",JSON.stringify(S))}catch(e){}};
+const K=i=>W[i].t,st=i=>S.s[K(i)]||(S.s[K(i)]={o:0,b:0});
+const isL=i=>!!S.l[K(i)],isG=i=>isL(i)&&st(i).o>=GOLD_AT;
 const $=s=>document.querySelector(s),A=$("#app");
 let V={scr:"home",dir:"de",q:"",flip:false,c:null,t:null,id:null};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -92,16 +92,17 @@ function learn(){if(!V.c)nextLearn();const c=V.c;
  const w=c.w,front=c.de?w.d:w.t,back=c.de?w.t:w.d;
  A.innerHTML=hd(L("learn"))+chips()+`<div class="card ${V.flip?"turn":""}" data-a="flip" role="button" tabindex="0"><small>${(V.flip?!c.de:c.de)?L("de"):L("tr")}</small><div class="w">${esc(V.flip?back:front)}</div>${V.flip?cjHtml(w):`<small>${L("tap")}</small>`}</div><div class="row"><button data-a="skip">${L("next")}</button><button class="p" data-a="learned">${L("learnedB")}</button></div>`}
 
-function pick(){const ls=W.filter(w=>isL(w.i)).sort((a,b)=>S.l[b.i]-S.l[a.i]),t=V.t;
- const wt=ls.map((w,k)=>(1+st(w.i).b*1.5+(k<5?2:0))*(isG(w.i)?.3:1)*(t.last==w.i&&ls.length>1?0:1));
- let r=Math.random()*wt.reduce((a,b)=>a+b,0),k=0;while(k<ls.length-1&&(r-=wt[k])>0)k++;
- t.q={w:ls[k],de:showDe()};t.last=ls[k].i;t.fb=null}
+function plan(){const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),Ls=W.filter(w=>isL(w.i));
+ const wr=sh(Ls.filter(w=>{const s=st(w.i);return s.w||(s.b>0&&!s.o&&!s.ts)})),nw=Ls.filter(w=>{const s=st(w.i);return !s.w&&!s.ts&&!s.o&&!s.b}).sort((a,b)=>S.l[K(a.i)]-S.l[K(b.i)]);
+ const q=[...wr,...nw].slice(0,ROUND);if(q.length)return{ids:q.map(w=>w.i),kind:1};
+ return{ids:sh(Ls).sort((a,b)=>(isG(a.i)-isG(b.i))||((st(a.i).ts||0)-(st(b.i).ts||0))).slice(0,ROUND).map(w=>w.i),kind:2}}
+function pick(){const t=V.t;t.q={w:W[t.qs[t.n]],de:showDe()};t.fb=null}
 function test(){
  if(!W.some(w=>isL(w.i))){A.innerHTML=hd(L("test"))+`<div class="card" style="cursor:default"><div class="w">${L("nothing")}</div><small>${L("nothing2")}</small></div><button class="p" data-a="go" data-v="learn">${L("learn")}</button>`;return}
  const t=V.t;
- if(!t||t.done){A.innerHTML=hd(L("test"))+chips()+(t&&t.done?`<div class="card" style="cursor:default"><div class="w">${t.ok} ${L("of")} ${ROUND}</div><small>${L("done")}</small></div>`:`<div class="card" style="cursor:default"><div class="w">${ROUND} ${L("qs")}</div><small>${L("hint")}</small></div>`)+`<button class="p" data-a="start">${t&&t.done?L("again"):L("start")}</button>`;return}
+ if(!t||t.done){const pl=plan();A.innerHTML=hd(L("test"))+chips()+(t&&t.done?`<div class="card" style="cursor:default"><div class="w">${t.ok} ${L("of")} ${t.qs.length}</div><small>${L("done")}</small></div>`:`<div class="card" style="cursor:default"><div class="w">${pl.ids.length} ${L("qs")}</div><small>${L(pl.kind==1?"hint":"hint2")}</small></div>`)+`<button class="p" data-a="start">${t&&t.done?L("again"):L("start")}</button>`;return}
  const q=t.q,w=q.w,ans=q.de?w.t:w.d,fb=t.fb;
- A.innerHTML=hd(`${L("test")} ${t.n+1}/${ROUND}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?`<small>${L("gold")}!</small>`:""}`:`<div class="df">${fb.t}</div>`):""}</div>`+
+ A.innerHTML=hd(`${L("test")} ${t.n+1}/${t.qs.length}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w">${esc(q.de?w.d:w.t)}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<small>${esc(fb.note)}</small>`:""}${fb.gold?`<small>${L("gold")}!</small>`:""}`:`<div class="df">${fb.t}</div>`):""}</div>`+
  (fb&&!fb.ok?`<button class="p" data-a="tnext">${L("next")}</button>`:fb?"":`${`<div class="ch">${[...(q.de?"çğıöşü":"äöüß")].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div>`}<input class="t" id="in" placeholder="${L("answer")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="er" class="bad" style="min-height:1.4em"></div><button class="p" data-a="check">${L("check")}</button>`);
  const i=$("#in");if(i){i.focus();i.onkeydown=e=>{if(e.key=="Enter")check()}}
 }
@@ -117,12 +118,12 @@ function ed(a,b){a=[...a];b=[...b];const m=a.length,n=b.length,d=Array.from({len
  return{d:d[m][n],u:f(ua),t:f(ub)}}
 function check(){const t=V.t,q=t.q,w=q.w,v=$("#in").value;
  if(!v.trim()){$("#er").textContent=L("enter");return}
- const tgt=(q.de?w.t:w.d).split("/"),de=!q.de,a=norm(v,de);
+ const tgt=q.de?[w.t]:w.m,de=!q.de,a=norm(v,de);
  const hit=tgt.some(x=>norm(x,de)==a),near=!hit&&tgt.some(x=>fold(norm(x,de))==fold(a)),s=st(w.i);
- if(hit||near){const was=isG(w.i);s.o++;t.ok++;t.fb={ok:true,note:near?L("correct")+": "+(q.de?w.t:w.d):"",gold:!was&&isG(w.i)};setTimeout(tnext,near?1800:1000)}
- else{s.b++;const m=tgt.map(x=>ed(a,norm(x,de))).sort((p,q)=>p.d-q.d)[0];t.fb={ok:false,u:m.u,t:m.t}}
+ if(hit||near){const was=isG(w.i);s.o++;s.w=0;s.ts=Date.now();t.ok++;t.fb={ok:true,note:near?L("correct")+": "+(q.de?w.t:w.d):"",gold:!was&&isG(w.i)};setTimeout(tnext,near?1800:1000)}
+ else{s.b++;s.w=1;s.ts=Date.now();const m=tgt.map(x=>ed(a,norm(x,de))).sort((p,q)=>p.d-q.d)[0];t.fb={ok:false,u:m.u,t:m.t}}
  save();test()}
-function tnext(){const t=V.t;if(V.scr!="test"||!t.fb)return;t.n++;if(t.n>=ROUND)t.done=true;else pick();test()}
+function tnext(){const t=V.t;if(V.scr!="test"||!t.fb)return;t.n++;if(t.n>=t.qs.length)t.done=true;else pick();test()}
 
 document.addEventListener("pointerdown",e=>{if(e.target.closest("[data-a=ch]"))e.preventDefault()});
 document.addEventListener("input",e=>{if(e.target.id=="q"){V.q=e.target.value;list()}});
@@ -131,8 +132,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a=="dir"){V.dir=d.d;if(V.scr=="learn")nextLearn();render()}
  else if(a=="flip"){V.flip=!V.flip;render()}
  else if(a=="skip"){nextLearn();render()}
- else if(a=="learned"){S.l[V.c.w.i]=Date.now();st(V.c.w.i);save();nextLearn();render()}
- else if(a=="start"){V.t={n:0,ok:0,done:false};pick();test()}
+ else if(a=="learned"){S.l[K(V.c.w.i)]=Date.now();st(V.c.w.i);save();nextLearn();render()}
+ else if(a=="start"){V.t={n:0,ok:0,done:false,qs:plan().ids};pick();test()}
  else if(a=="check")check();
  else if(a=="tnext")tnext();
  else if(a=="ui"){S.ui=ui()=="tr"?"de":"tr";save();render()}
