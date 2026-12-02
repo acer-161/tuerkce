@@ -202,7 +202,7 @@ geç|spät, geh vorbei
 sonra|danach
 hemen|sofort
 yakında|bald
-tarih|Datum
+tarih|Datum, Geschichte
 oğul|Sohn
 kız|Mädchen, Tochter
 abi|älterer Bruder
@@ -214,7 +214,7 @@ nine|Großmutter
 amca|Onkel
 teyze|Tante
 eş|Ehepartner
-bebek|Baby
+bebek|Baby, Puppe
 komşu|Nachbar
 misafir|Gast
 öğretmen|Lehrer
@@ -291,7 +291,7 @@ kaşık|Löffel
 bıçak|Messer
 şişe|Flasche
 lokanta|Restaurant
-hesap|Rechnung
+hesap|Rechnung, Konto
 aç|hungrig, öffne
 tok|satt
 lezzetli|lecker
@@ -427,7 +427,7 @@ pahalı|teuer
 ucuz|billig
 temiz|sauber
 kirli|schmutzig
-dolu|voll
+dolu|voll, Hagel
 boş|leer
 açık|offen
 kapalı|geschlossen
@@ -567,7 +567,7 @@ ayrıca|außerdem
 fakat|jedoch
 eğer|wenn
 yani|das heißt
-hala|immer noch
+hala|immer noch, Tante (väterlich)
 artık|nicht mehr
 yine|wieder
 gerçekten|wirklich
@@ -1224,4 +1224,597 @@ haşlamak|kochen (im Wasser)|haşla
 doğramak|zerkleinern|doğra
 yoğurmak|kneten|yoğur
 pişmek|gar werden|piş
-dolaşmak|herumlaufen|dolaş`;
+dolaşmak|herumlaufen|dolaş
+affedersin|Entschuldige
+hoş buldum|danke (Antwort auf Willkommen)
+buyurun|bitte sehr
+peki|gut
+aynen|genau
+haklısın|du hast recht
+emin misin|bist du sicher
+bence|meiner Meinung nach
+sence|deiner Meinung nach
+galiba|vermutlich
+herhalde|wohl
+inşallah|so Gott will
+maşallah|wie schön
+hadi|los
+olur|einverstanden
+olmaz|geht nicht
+kusura bakma|nimm es mir nicht übel
+önemli değil|nicht wichtig
+merak etme|keine Sorge
+neredesin|wo bist du
+ne yapıyorsun|was machst du
+nereye gidiyorsun|wohin gehst du
+saat kaç|wie spät ist es
+benim adım|mein Name ist
+Almanca biliyor musun|sprichst du Deutsch
+Türkçe öğreniyorum|ich lerne Türkisch
+anlamıyorum|ich verstehe nicht
+tekrar eder misin|kannst du wiederholen
+yavaş konuş|sprich langsam
+yardım edebilir misin|kannst du helfen
+bu ne|was ist das
+bu kaç lira|wie viel kostet das
+hesap lütfen|die Rechnung bitte
+tuvalet nerede|wo ist die Toilette
+kayboldum|ich habe mich verirrt
+acil|dringend
+ambulans|Krankenwagen
+yangın|Brand
+dikkat|Achtung
+yasak|verboten
+rezervasyon|Reservierung
+bugünlerde|heutzutage
+geçenlerde|neulich
+ileride|später
+şimdiye kadar|bisher
+o zaman|dann
+her sabah|jeden Morgen
+her akşam|jeden Abend
+her hafta|jede Woche
+her ay|jeden Monat
+her yıl|jedes Jahr
+iki kere|zweimal
+bir kere|einmal
+büyükanne|Großmutter
+büyükbaba|Großvater
+torun|Enkel
+kuzen|Cousin
+yeğen|Neffe
+dayı|Onkel (mütterlich)
+gelin|Braut
+damat|Bräutigam
+bekar|ledig
+evli|verheiratet
+boşanmış|geschieden
+ikiz|Zwilling
+akraba|Verwandter
+nişanlı|verlobt
+yabancı|Ausländer
+turist|Tourist
+başkan|Präsident
+asker|Soldat
+hırsız|Dieb
+kral|König
+kraliçe|Königin
+prens|Prinz
+çocuklar|Kinder
+bayan|Frau (Anrede)
+bay|Herr
+hanım|Dame
+sahibi|Besitzer
+memur|Beamter
+mühendis|Ingenieur
+mimar|Architekt
+pilot|Pilot
+kaptan|Kapitän
+müzisyen|Musiker
+oyuncu|Schauspieler
+sporcu|Sportler
+eczacı|Apotheker
+diş hekimi|Zahnarzt
+veteriner|Tierarzt
+elektrikçi|Elektriker
+tamirci|Mechaniker
+usta|Handwerker
+temizlikçi|Reinigungskraft
+bahçıvan|Gärtner
+balıkçı|Fischer
+kuaför|Friseurin
+kasiyer|Kassierer
+tarak|Kamm
+diş fırçası|Zahnbürste
+diş macunu|Zahnpasta
+şampuan|Shampoo
+mendil|Taschentuch
+peçete|Serviette
+çöp kutusu|Mülleimer
+kova|Eimer
+fırça|Bürste
+sünger|Schwamm
+deterjan|Waschmittel
+ütü|Bügeleisen
+askı|Kleiderbügel
+yorgan|Bettdecke
+kanepe|Sofa
+sehpa|Couchtisch
+raf|Regal
+kitaplık|Bücherregal
+kilit|Schloss
+zil|Klingel
+priz|Steckdose
+kablo|Kabel
+ampul|Glühbirne
+klima|Klimaanlage
+soba|Ofen
+kalorifer|Heizung
+musluk|Wasserhahn
+lavabo|Waschbecken
+duş|Dusche
+küvet|Badewanne
+çit|Zaun
+havuz|Schwimmbecken
+teras|Terrasse
+bodrum|Keller
+tavan arası|Dachboden
+garaj|Garage
+tavan|Zimmerdecke
+kâse|Schüssel
+çaydanlık|Teekanne
+süzgeç|Sieb
+rende|Reibe
+kepçe|Kelle
+sürahi|Karaffe
+termos|Thermoskanne
+mikrodalga|Mikrowelle
+bulaşık makinesi|Geschirrspüler
+çamaşır makinesi|Waschmaschine
+tarçın|Zimt
+vanilya|Vanille
+kimyon|Kreuzkümmel
+zencefil|Ingwer
+kakao|Kakao
+kuru üzüm|Rosine
+fıstık|Erdnuss
+antep fıstığı|Pistazie
+kestane|Kastanie
+hurma|Dattel
+ananas|Ananas
+mandalina|Mandarine
+greyfurt|Grapefruit
+avokado|Avocado
+vişne|Sauerkirsche
+böğürtlen|Brombeere
+ahududu|Himbeere
+erik|Pflaume
+ayva|Quitte
+turp|Rettich
+pancar|Rote Bete
+kereviz|Sellerie
+karnabahar|Blumenkohl
+brokoli|Brokkoli
+enginar|Artischocke
+bezelye|Erbse
+bamya|Okra
+pırasa|Lauch
+dolma|Gefülltes Gemüse
+sarma|Gerollte Weinblätter
+mantı|Teigtaschen
+gözleme|Fladen
+menemen|Rührei mit Tomaten
+omlet|Omelett
+helva|Halva
+künefe|Künefe
+sütlaç|Milchreis
+kurabiye|Keks
+bisküvi|Biskuit
+tost|Toast
+sandviç|Sandwich
+pizza|Pizza
+ızgara|Grillgericht
+buğday|Weizen
+arpa|Gerste
+yulaf|Hafer
+krema|Sahne
+lor|Quark
+beyaz peynir|Schafskäse
+kaşar|Kaschkaval
+margarin|Margarine
+ketçap|Ketchup
+mayonez|Mayonnaise
+hardal|Senf
+turşu|Eingelegtes
+salça|Tomatenmark
+zeytinyağı|Olivenöl
+soda|Sprudel
+kola|Cola
+limonata|Zitronenlimonade
+bitki çayı|Kräutertee
+yeşil çay|grüner Tee
+Türk kahvesi|türkischer Kaffee
+kaplan|Tiger
+zürafa|Giraffe
+zebra|Zebra
+geyik|Hirsch
+tilki|Fuchs
+domuz|Schwein
+kuzu|Lamm
+buzağı|Kalb
+civciv|Küken
+hindi|Truthahn
+papağan|Papagei
+kartal|Adler
+baykuş|Eule
+güvercin|Taube
+serçe|Spatz
+leylek|Storch
+martı|Möwe
+yunus|Delfin
+balina|Wal
+köpekbalığı|Hai
+ahtapot|Krake
+yengeç|Krebs
+kaplumbağa|Schildkröte
+kurbağa|Frosch
+solucan|Wurm
+karınca|Ameise
+örümcek|Spinne
+akrep|Skorpion
+sivrisinek|Mücke
+yarasa|Fledermaus
+sincap|Eichhörnchen
+kirpi|Igel
+çam|Kiefer
+meşe|Eiche
+palmiye|Palme
+lale|Tulpe
+papatya|Gänseblümchen
+gökkuşağı|Regenbogen
+gök gürültüsü|Donner
+nem|Feuchtigkeit
+kuraklık|Dürre
+sel|Überschwemmung
+deprem|Erdbeben
+volkan|Vulkan
+kıyı|Küste
+körfez|Bucht
+boğaz|Meerenge
+mağara|Höhle
+kaya|Fels
+çakıl|Kiesel
+patika|Pfad
+tarla|Acker
+çayır|Wiese
+çiftlik|Bauernhof
+bağ|Weinberg
+kaynak|Quelle
+şelale|Wasserfall
+değerli|wertvoll
+değersiz|wertlos
+bedava|gratis
+şişman|dick (Person)
+sarışın|blond
+esmer|brünett
+kel|kahl
+sakallı|bärtig
+kaba|unhöflich
+saygılı|respektvoll
+saygısız|respektlos
+cimri|geizig
+hırslı|ehrgeizig
+sakin|ruhig
+endişeli|besorgt
+meraklı|neugierig
+yaratıcı|kreativ
+bağımsız|unabhängig
+güvenilir|zuverlässig
+dikkatli|aufmerksam
+dikkatsiz|unaufmerksam
+kararlı|entschlossen
+kararsız|unentschlossen
+mutsuz|unglücklich
+huzurlu|friedlich
+korkak|ängstlich
+kızgın|böse
+kırgın|gekränkt
+pişman|reuig
+şanslı|glücklich (Glück haben)
+şanssız|unglücklich (Pech haben)
+başarılı|erfolgreich
+başarısız|erfolglos
+deneyimli|erfahren
+gerçekçi|realistisch
+mantıklı|vernünftig
+saçma|unsinnig
+kesin|gewiss
+belirsiz|unklar
+net|klar
+doğal|natürlich (Natur)
+yapay|künstlich
+modern|modern
+geleneksel|traditionell
+yerli|einheimisch
+ulusal|national
+uluslararası|international
+resmi|offiziell
+genel|allgemein
+ortak|gemeinsam
+bireysel|individuell
+birçok|viele
+bazı|einige
+birkaç|ein paar
+diğer|andere
+başka|anderer
+benzer|ähnlich
+toplam|insgesamt
+ortalama|Durchschnitt
+yarı|Hälfte
+bütün|ganz
+tüm|gesamt
+çoğu|die meisten
+hiçbiri|keiner
+ikisi de|beide
+ki|dass
+yoksa|oder etwa
+madem|wenn schon
+oysa|dabei
+böylece|dadurch
+dolayı|wegen
+sayesinde|dank
+rağmen|trotz
+boyunca|entlang
+sırasında|während
+beri|seit
+yerine|anstatt
+dışında|außer
+hariç|ausgenommen
+olarak|als
+mesela|zum Beispiel
+özetle|zusammengefasst
+kavşak|Kreuzung
+trafik ışığı|Ampel
+otoyol|Autobahn
+yaya|Fußgänger
+park yeri|Parkplatz
+benzin|Benzin
+benzinlik|Tankstelle
+lastik|Reifen
+direksiyon|Lenkrad
+motor|Motor
+fren|Bremse
+ehliyet|Führerschein
+kaza|Unfall
+plaka|Kennzeichen
+kamyon|LKW
+minibüs|Minibus
+dolmuş|Sammeltaxi
+vapur|Fähre
+tramvay|Straßenbahn
+teleferik|Seilbahn
+uçuş|Flug
+kalkış|Abflug
+varış|Ankunft
+gecikme|Verspätung
+peron|Bahnsteig
+vagon|Waggon
+sırt çantası|Rucksack
+rehber|Reiseführer
+tur|Tour
+çadır|Zelt
+fener|Taschenlampe
+pusula|Kompass
+gümrük|Zoll
+vize|Visum
+kimlik|Ausweis
+bagaj|Gepäck
+silgi|Radiergummi
+cetvel|Lineal
+sözlük|Wörterbuch
+roman|Roman
+şiir|Gedicht
+masal|Märchen
+kurs|Kurs
+eğitim|Bildung
+bilim|Wissenschaft
+coğrafya|Geografie
+matematik|Mathematik
+edebiyat|Literatur
+yabancı dil|Fremdsprache
+alfabe|Alphabet
+gramer|Grammatik
+anlam|Bedeutung
+telaffuz|Aussprache
+puan|Punkt
+ceza|Strafe
+ödül|Belohnung
+rapor|Bericht
+belge|Dokument
+form|Formular
+imza|Unterschrift
+yazıcı|Drucker
+şirket|Firma
+zam|Gehaltserhöhung
+emekli|Rentner
+işsiz|arbeitslos
+kart|Karte
+faiz|Zins
+kredi|Kredit
+vergi|Steuer
+sigorta|Versicherung
+bütçe|Budget
+kâr|Gewinn
+zarar|Schaden
+sevinç|Freude
+üzüntü|Kummer
+endişe|Sorge
+heyecan|Aufregung
+merak|Neugier
+güven|Vertrauen
+saygı|Respekt
+özgürlük|Freiheit
+adalet|Gerechtigkeit
+görev|Pflicht
+sorumluluk|Verantwortung
+başlangıç|Anfang
+değişiklik|Veränderung
+gelişme|Entwicklung
+ilerleme|Fortschritt
+çaba|Anstrengung
+zihin|Geist
+hafıza|Gedächtnis
+düşünce|Gedanke
+duygu|Gefühl
+ihtimal|Möglichkeit
+şüphe|Zweifel
+inanç|Glaube
+dua|Gebet
+gelenek|Tradition
+kültür|Kultur
+toplum|Gesellschaft
+devlet|Staat
+millet|Nation
+halk|Volk
+kanun|Gesetz
+mahkeme|Gericht
+seçim|Wahl
+siyaset|Politik
+reklam|Werbung
+sanat|Kunst
+tablo|Gemälde
+heykel|Statue
+tiyatro|Theater
+konser|Konzert
+sergi|Ausstellung
+festival|Festival
+kutlama|Feier
+parti|Party
+eğlence|Vergnügen
+şaka|Scherz
+oyuncak|Spielzeug
+balon|Ballon
+satranç|Schach
+bulmaca|Rätsel
+risk|Risiko
+güvenlik|Sicherheit
+tablet|Tablet
+dizüstü|Laptop
+klavye|Tastatur
+hoparlör|Lautsprecher
+kulaklık|Kopfhörer
+şarj aleti|Ladegerät
+bağlantı|Verbindung
+site|Webseite
+kullanıcı|Benutzer
+video|Video
+sosyal medya|soziale Medien
+pazarlık|Feilschen
+taksit|Rate
+iade|Rückgabe
+garanti|Garantie
+sipariş|Bestellung
+teslimat|Lieferung
+kargo|Paketversand
+kalite|Qualität
+marka|Marke
+model|Modell
+yaşlanmak|alt werden|yaşlan
+büyütmek|großziehen|büyüt
+küçülmek|kleiner werden|küçül
+artmak|zunehmen|art
+azalmak|abnehmen|azal
+arttırmak|erhöhen|arttır
+azaltmak|verringern|azalt
+uzamak|länger werden|uza
+kısalmak|kürzer werden|kısal
+şişmek|anschwellen|şiş
+yükselmek|steigen|yüksel
+düzeltmek|korrigieren|düzelt
+bozulmak|kaputtgehen|bozul
+yırtmak|zerreißen|yırt
+ezmek|zerdrücken|ez
+sarmak|wickeln|sar
+açılmak|sich öffnen|açıl
+kapanmak|sich schließen|kapan
+dolmak|sich füllen|dol
+boşalmak|sich leeren|boşal
+boşaltmak|leeren|boşalt
+yerleştirmek|platzieren|yerleştir
+taşınmak|umziehen|taşın
+yerleşmek|sich niederlassen|yerleş
+uğurlamak|verabschieden|uğurla
+karşılamak|empfangen|karşıla
+toplanmak|sich versammeln|toplan
+birleşmek|sich vereinen|birleş
+bölmek|teilen|böl
+hesaplamak|berechnen|hesapla
+ölçmek|messen|ölç
+tartmak|wiegen|tart
+hata yapmak|einen Fehler machen|hata yap
+ders çalışmak|lernen (Schule)|ders çalış
+yapıştırmak|kleben|yapıştır
+birleştirmek|verbinden|birleştir
+katlamak|falten|katla
+kapamak|zumachen|kapa
+kilitlemek|abschließen|kilitle
+çalıştırmak|starten|çalıştır
+durdurmak|anhalten|durdur
+başlatmak|beginnen lassen|başlat
+bekletmek|warten lassen|beklet
+yavaşlamak|langsamer werden|yavaşla
+hızlanmak|schneller werden|hızlan
+geçirmek|verbringen|geçir
+harcamak|ausgeben|harca
+biriktirmek|sparen|biriktir
+yatırmak|einzahlen|yatır
+kiralamak|mieten|kirala
+sipariş vermek|bestellen|sipariş ver
+iade etmek|zurückgeben|iade ed
+teslim etmek|abgeben|teslim ed
+teslim almak|abholen|teslim al
+dağıtmak|verteilen|dağıt
+kahvaltı etmek|frühstücken|kahvaltı ed
+çay içmek|Tee trinken|çay iç
+su içmek|Wasser trinken|su iç
+bulaşık yıkamak|abwaschen|bulaşık yıka
+çamaşır yıkamak|Wäsche waschen|çamaşır yıka
+temizlik yapmak|putzen|temizlik yap
+tıraş olmak|sich rasieren|tıraş ol
+banyo yapmak|baden|banyo yap
+diş fırçalamak|Zähne putzen|diş fırçala
+saç taramak|Haare kämmen|saç tara
+giyinmek|sich anziehen|giyin
+soyunmak|sich ausziehen|soyun
+yıkanmak|sich waschen|yıkan
+uykuya dalmak|einschlafen|uykuya dal
+uyandırmak|wecken|uyandır
+horlamak|schnarchen|horla
+esnemek|gähnen|esne
+boğulmak|ertrinken|boğul
+yutmak|schlucken|yut
+çiğnemek|kauen|çiğne
+ısırmak|beißen|ısır
+yalamak|lecken|yala
+tükürmek|spucken|tükür
+kusmak|erbrechen|kus
+fısıldamak|flüstern|fısılda
+seslenmek|zurufen|seslen
+cevaplamak|beantworten|cevapla
+uyarmak|warnen|uyar
+tavsiye etmek|empfehlen|tavsiye ed
+önermek|vorschlagen|öner
+rica etmek|bitten|rica ed
+özür dilemek|sich entschuldigen|özür dile
+selamlamak|grüßen|selamla
+tebrik etmek|gratulieren|tebrik ed
+aşık olmak|sich verlieben|aşık ol
+boşanmak|sich scheiden lassen|boşan
+doğurmak|gebären|doğur
+oyun oynamak|ein Spiel spielen|oyun oyna
+şaka yapmak|Spaß machen|şaka yap
+tatile çıkmak|in Urlaub fahren|tatile çık
+seyahat etmek|reisen|seyahat ed
+konmak|landen|kon
+keşfetmek|entdecken|keşfed
+fotoğraf çekmek|fotografieren|fotoğraf çek`;
