@@ -34,7 +34,7 @@ button.p{background:var(--ac);color:#fff;box-shadow:none;font-weight:600}
 .cj{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:16px}
 .cj span:nth-child(odd){color:var(--mu);text-align:right}
 .bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
-input.t{width:100%;padding:14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);font-size:20px}
+input.t,textarea.t{width:100%;padding:14px;border-radius:12px;border:1px solid var(--ln);background:var(--card);font-size:20px}
 .ch{display:flex;gap:6px}.ch button{flex:1;padding:8px 0;font-size:18px}
 .li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--ln);color:var(--mu);text-align:left;width:100%;box-shadow:none}
 .li.g{background:var(--gr);color:var(--grt)}.li.o{background:var(--go);color:var(--gt)}
@@ -45,13 +45,14 @@ input.t{width:100%;padding:14px;border-radius:12px;border:1px solid var(--ln);ba
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="app"></div>
 <script src="words.js"></script>
+<script src="sentences.js"></script>
 <script>
 const GOLD_AT=2,ROUND=10;
 const W=RAW.trim().split("\n").map((l,i)=>{const[t,d,v]=l.split("|");return{i,t,d,v,m:d.split(/\s*[\/,]\s*/)}});
 let S;try{S=JSON.parse(localStorage.getItem("tr2"))}catch(e){}
-S=S||{l:{},s:{}};
-const T={de:{back:"Zurück",prog:(n,m,g)=>`${n} von ${m} gelernt · ${g} Gold`,learn:"Lernen",test:"Test",reg:"Register",search:"Suchen",word:"Wort",gold:"Gold",learnedS:"Gelernt",notyet:"Noch nicht gelernt",right:"richtig",wrong:"falsch",alldone:"Alles gelernt",alldone2:"Im Test kannst du die Wörter jetzt festigen.",de:"Deutsch",tr:"Türkçe",mix:"Gemischt",tap:"Tippen zum Umdrehen",next:"Weiter",learnedB:"Gelernt",nothing:"Noch nichts zu testen",nothing2:"Markiere zuerst Wörter im Lernen als gelernt.",qs:"Fragen",hint:"Falsche und neu gelernte Wörter",hint2:"Wiederholung älterer Wörter",of:"von",done:"Runde beendet",again:"Neue Runde",start:"Starten",correct:"Richtig",answer:"Antwort",check:"Prüfen",enter:"Gib eine Antwort ein",yours:"Deine Antwort",pres:"Gegenwart",ui:"Türkçe arayüz"},
-tr:{back:"Geri",prog:(n,m,g)=>`${m} kelimeden ${n} tanesi öğrenildi · ${g} altın`,learn:"Öğren",test:"Test",reg:"Liste",search:"Ara",word:"Kelime",gold:"Altın",learnedS:"Öğrenildi",notyet:"Henüz öğrenilmedi",right:"doğru",wrong:"yanlış",alldone:"Hepsi öğrenildi",alldone2:"Şimdi testte kelimeleri pekiştirebilirsin.",de:"Almanca",tr:"Türkçe",mix:"Karışık",tap:"Çevirmek için dokun",next:"Devam",learnedB:"Öğrendim",nothing:"Henüz test edilecek bir şey yok",nothing2:"Önce Öğren bölümünde kelimeleri öğrenildi olarak işaretle.",qs:"soru",hint:"Yanlış ve yeni öğrenilen kelimeler",hint2:"Eski kelimelerin tekrarı",of:"/",done:"Tur bitti",again:"Yeni tur",start:"Başla",correct:"Doğru",answer:"Cevap",check:"Kontrol et",enter:"Bir cevap yaz",yours:"Cevabın",pres:"Şimdiki zaman",ui:"Deutsche Oberfläche"}};
+S=S||{l:{},s:{}};S.q=S.q||{};
+const T={de:{back:"Zurück",prog:(n,m,g)=>`${n} von ${m} gelernt · ${g} Gold`,learn:"Lernen",test:"Test",reg:"Register",search:"Suchen",word:"Wort",gold:"Gold",learnedS:"Gelernt",notyet:"Noch nicht gelernt",right:"richtig",wrong:"falsch",alldone:"Alles gelernt",alldone2:"Im Test kannst du die Wörter jetzt festigen.",de:"Deutsch",tr:"Türkçe",mix:"Gemischt",tap:"Tippen zum Umdrehen",next:"Weiter",learnedB:"Gelernt",nothing:"Noch nichts zu testen",nothing2:"Markiere zuerst Wörter im Lernen als gelernt.",qs:"Fragen",hint:"Falsche und neu gelernte Wörter",hint2:"Wiederholung älterer Wörter",of:"von",done:"Runde beendet",again:"Neue Runde",start:"Starten",correct:"Richtig",answer:"Antwort",check:"Prüfen",enter:"Gib eine Antwort ein",yours:"Deine Antwort",sent:"Sätze",data:"Sicherung",dtx:"Kopiere den Code und bewahre ihn sicher auf (z. B. in Notizen). Zum Wiederherstellen fügst du ihn hier ein.",mk:"Sicherung erstellen",ld:"Sicherung laden",rs:"Alles zurücksetzen",rs2:"Wirklich alles löschen? Nochmal tippen",cp:"Sicherung erstellt und kopiert.",cp2:"Sicherung erstellt. Bitte den Text selbst kopieren.",bad:"Ungültige Sicherung.",ok2:"Sicherung geladen.",rsd:"Alles zurückgesetzt.",gOn:"Filter: nur gelernte Wörter",gOff:"Filter: alle Sätze",nos:"Noch keine passenden Sätze. Lerne mehr Wörter oder schalte den Filter aus.",avail:"verfügbar",hintS:"Falsche und neue Sätze",hintS2:"Wiederholung älterer Sätze",tip:"Tipp",pres:"Gegenwart",ui:"Türkçe arayüz"},
+tr:{back:"Geri",prog:(n,m,g)=>`${m} kelimeden ${n} tanesi öğrenildi · ${g} altın`,learn:"Öğren",test:"Test",reg:"Liste",search:"Ara",word:"Kelime",gold:"Altın",learnedS:"Öğrenildi",notyet:"Henüz öğrenilmedi",right:"doğru",wrong:"yanlış",alldone:"Hepsi öğrenildi",alldone2:"Şimdi testte kelimeleri pekiştirebilirsin.",de:"Almanca",tr:"Türkçe",mix:"Karışık",tap:"Çevirmek için dokun",next:"Devam",learnedB:"Öğrendim",nothing:"Henüz test edilecek bir şey yok",nothing2:"Önce Öğren bölümünde kelimeleri öğrenildi olarak işaretle.",qs:"soru",hint:"Yanlış ve yeni öğrenilen kelimeler",hint2:"Eski kelimelerin tekrarı",of:"/",done:"Tur bitti",again:"Yeni tur",start:"Başla",correct:"Doğru",answer:"Cevap",check:"Kontrol et",enter:"Bir cevap yaz",yours:"Cevabın",sent:"Cümleler",data:"Yedek",dtx:"Kodu kopyala ve güvenli bir yerde sakla (ör. Notlar). Geri yüklemek için buraya yapıştır.",mk:"Yedek oluştur",ld:"Yedeği yükle",rs:"Hepsini sıfırla",rs2:"Gerçekten hepsini sil? Tekrar dokun",cp:"Yedek oluşturuldu ve kopyalandı.",cp2:"Yedek oluşturuldu. Metni kendin kopyala.",bad:"Geçersiz yedek.",ok2:"Yedek yüklendi.",rsd:"Hepsi sıfırlandı.",gOn:"Filtre: öğrenilen kelimeler",gOff:"Filtre: tüm cümleler",nos:"Henüz uygun cümle yok. Daha fazla kelime öğren veya filtreyi kapat.",avail:"mevcut",hintS:"Yanlış ve yeni cümleler",hintS2:"Eski cümlelerin tekrarı",tip:"İpucu",pres:"Şimdiki zaman",ui:"Deutsche Oberfläche"}};
 const ui=()=>S.ui||((navigator.language||"").startsWith("tr")?"tr":"de"),L=k=>T[ui()][k];
 const save=()=>{try{localStorage.setItem("tr2",JSON.stringify(S))}catch(e){}};
 const K=i=>W[i].t,st=i=>S.s[K(i)]||(S.s[K(i)]={o:0,b:0});
@@ -75,9 +76,11 @@ function render(){
  const sc=V.scr;document.documentElement.lang=ui();
  if(sc=="home"){const n=W.filter(w=>isL(w.i)).length,g=W.filter(w=>isG(w.i)).length;
   A.innerHTML=`<div style="margin-top:6vh"><div style="font:600 44px Georgia,serif">Türkçe</div><p class="mu">${L("prog")(n,W.length,g)}</p><div class="bar"><i style="width:${100*n/W.length}%"></i></div></div><div style="flex:1"></div>
-  <button class="p" data-a="go" data-v="learn">${L("learn")}</button><button data-a="go" data-v="test">${L("test")}</button><button data-a="go" data-v="reg">${L("reg")}</button><button class="mu" data-a="ui">${L("ui")}</button>`}
+  <button class="p" data-a="go" data-v="learn">${L("learn")}</button><button data-a="go" data-v="test">${L("test")}</button><button data-a="go" data-v="sen">${L("sent")}</button><button data-a="go" data-v="reg">${L("reg")}</button><button class="mu" data-a="ui">${L("ui")}</button><button class="mu" data-a="go" data-v="data">${L("data")}</button>`}
  else if(sc=="learn")learn();
  else if(sc=="test")test();
+ else if(sc=="sen")sen();
+ else if(sc=="data")data();
  else if(sc=="reg"){A.innerHTML=hd(L("reg"))+`<input class="t" id="q" placeholder="${L("search")}" value="${esc(V.q)}" autocapitalize="off" autocorrect="off"><div id="ls"></div>`;list()}
  else if(sc=="detail"){const w=W[V.id],s=st(w.i);
   A.innerHTML=hd(L("word"))+`<div class="card" style="cursor:default"><div class="w">${esc(w.t)}</div><div class="w" style="font-size:24px;color:var(--mu)">${esc(w.d)}</div>${cjHtml(w)}<small>${isG(w.i)?L("gold"):isL(w.i)?L("learnedS"):L("notyet")} · ${s.o} ${L("right")} · ${s.b} ${L("wrong")}</small></div>`}
@@ -125,10 +128,43 @@ function check(){const t=V.t,q=t.q,w=q.w,v=$("#in").value;
  save();test()}
 function tnext(){const t=V.t;if(V.scr!="test"||!t.fb)return;t.n++;if(t.n>=t.qs.length)t.done=true;else pick();test()}
 
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const SN=RAWS.trim().split("\n").map((l,i)=>{const[a,b,h]=l.split("|");return{i,t:a.split("~"),d:b.split("~"),h:h||""}});
+const PR=["ben","sen","o","biz","siz","onlar"];
+const nS=(s,tr)=>{s=(tr?s.toLocaleLowerCase("tr"):s.toLowerCase()).replace(/[’'`´]/g,"").replace(/[.,!?;:"„“”()]/g," ").replace(/\s+/g," ").trim();
+ return tr?s:s.replace(/\bzu der\b/g,"zur").replace(/\bzu dem\b/g,"zum").replace(/\bin dem\b/g,"im").replace(/\bin das\b/g,"ins").replace(/\ban dem\b/g,"am")};
+const dp=s=>{const a=s.split(" ");return a.length>1&&PR.includes(a[0])?a.slice(1).join(" "):s};
+const sq=x=>S.q[x.t[0]];
+const WB=[];W.forEach(w=>{if(w.t.includes(" "))return;const b=w.v?[w.t.replace(/m[ae]k$/,""),w.v]:[w.t];b.forEach(x=>WB.push([fold(x.toLocaleLowerCase("tr")),w.i,w.v?1:0]))});
+function req(x){const r=new Set();nS(x.t[0],true).split(" ").forEach(tk=>{tk=fold(tk);let bs=null,bp=0;
+ for(const[b,i,v]of WB){const ex=tk==b,pf=b.length>=3&&tk.length-b.length<=8&&(tk.startsWith(b)||(!v&&b.length>=4&&"kcp".includes(b.slice(-1))&&tk.startsWith(b.slice(0,-1))));
+  if(!ex&&!pf)continue;const p=b.length*10+(v?(ex?0:1):(ex?1:0));if(p>bp){bp=p;bs=i}}
+ if(bs!==null)r.add(bs)});
+ x.h.split(",").forEach(h=>{const w=W.find(w=>w.t==h.trim());if(w)r.add(w.i)});return[...r]}
+const SQR=SN.map(req),gateOn=()=>S.sg!==0,av=x=>!gateOn()||SQR[x.i].every(i=>isL(i)),pool=()=>SN.filter(av);
+function data(){A.innerHTML=hd(L("data"))+`<p class="mu">${L("dtx")}</p><textarea id="bk" class="t" rows="6" spellcheck="false" style="font-size:14px">${esc(V.bk||"")}</textarea><div id="dm" class="mu" style="min-height:1.4em">${esc(V.dm||"")}</div><div class="row"><button data-a="mk">${L("mk")}</button><button data-a="ld">${L("ld")}</button></div><button data-a="rs" style="${V.rs?"background:var(--rd);color:#fff":""}">${V.rs?L("rs2"):L("rs")}</button>`}
+function splan(){const P=pool(),wr=shuf(P.filter(x=>sq(x)&&sq(x).w)),nw=shuf(P.filter(x=>!sq(x)||!sq(x).ts)),q=[...wr,...nw].slice(0,ROUND);
+ if(q.length)return{ids:q.map(x=>x.i),kind:1};
+ return{ids:shuf(P).sort((a,b)=>(sq(a).ts||0)-(sq(b).ts||0)).slice(0,ROUND).map(x=>x.i),kind:2}}
+function spick(){const t=V.s;t.q={w:SN[t.qs[t.n]],de:showDe()};t.fb=null}
+function snext(){const t=V.s;if(V.scr!="sen"||!t||!t.fb)return;t.n++;if(t.n>=t.qs.length)t.done=true;else spick();sen()}
+function sen(){const t=V.s;
+ if(!t||t.done){const pl=splan(),n=pool().length;A.innerHTML=hd(L("sent"))+chips()+`<div class="card" style="cursor:default">${pl.ids.length?`<div class="w">${t&&t.done?t.ok+" "+L("of")+" "+t.qs.length:pl.ids.length+" "+L("qs")}</div><small>${t&&t.done?L("done"):L(pl.kind==1?"hintS":"hintS2")}</small>`:`<small>${L("nos")}</small>`}<small>${n} ${L("of")} ${SN.length} ${L("avail")}</small></div><button data-a="sgate">${L(gateOn()?"gOn":"gOff")}</button>${pl.ids.length?`<button class="p" data-a="sstart">${t&&t.done?L("again"):L("start")}</button>`:""}`;return}
+ const q=t.q,w=q.w,fb=t.fb;
+ A.innerHTML=hd(`${L("sent")} ${t.n+1}/${t.qs.length}`)+`<div class="card ${fb&&fb.ok?"flash":""}" style="cursor:default"><small>${q.de?L("de"):L("tr")}</small><div class="w" style="font-size:24px">${esc(q.de?w.d[0]:w.t[0])}</div>${fb?(fb.ok?`<div class="ok">✓</div>${fb.note?`<div class="df" style="font-size:20px">${esc(fb.note)}</div>`:""}`:`<div class="df" style="font-size:22px">${fb.t}</div>`):""}</div>`+
+ (fb&&!fb.ok?`<button class="p" data-a="snext">${L("next")}</button>`:fb?"":`<div class="ch">${[...(q.de?"çğıöşü":"äöüß")].map(c=>`<button data-a="ch" data-c="${c}">${c}</button>`).join("")}</div><input class="t" id="in" placeholder="${L("answer")}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div id="er" class="bad" style="min-height:1.4em"></div><div class="row">${w.h&&q.de?`<button data-a="tip">${L("tip")}</button>`:""}<button class="p" data-a="scheck">${L("check")}</button></div>`);
+ const i=$("#in");if(i){i.focus();i.onkeydown=e=>{if(e.key=="Enter")schk()}}}
+function schk(){const t=V.s,q=t.q,w=q.w,tr=q.de,v=$("#in").value;
+ if(!v.trim()){$("#er").textContent=L("enter");return}
+ const a=nS(v,tr),f=x=>tr?dp(x):x,A2=f(a),c=(tr?w.t:w.d).map(x=>nS(x,tr)),k=w.t[0],s=S.q[k]||(S.q[k]={o:0,b:0});
+ const hit=c.some(x=>f(x)==A2),nr=hit?null:c.find(x=>fold(f(x))==fold(A2));s.ts=Date.now();
+ if(hit||nr){s.o++;s.w=0;t.ok++;t.fb={ok:true,note:nr||""};setTimeout(snext,nr?2200:1100)}
+ else{s.b++;s.w=1;const g=tr&&!PR.includes(a.split(" ")[0]),m=c.map(x=>ed(a,g?dp(x):x)).sort((p,r)=>p.d-r.d)[0];t.fb={ok:false,t:m.t}}
+ save();sen()}
 document.addEventListener("pointerdown",e=>{if(e.target.closest("[data-a=ch]"))e.preventDefault()});
 document.addEventListener("input",e=>{if(e.target.id=="q"){V.q=e.target.value;list()}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const d=b.dataset,a=d.a;
- if(a=="go"){V.scr=d.v;if(d.v=="learn")nextLearn();if(d.v=="test")V.t=null;render()}
+ if(a=="go"){V.scr=d.v;if(d.v=="learn")nextLearn();if(d.v=="test")V.t=null;if(d.v=="sen")V.s=null;V.rs=0;V.dm="";render()}
  else if(a=="dir"){V.dir=d.d;if(V.scr=="learn")nextLearn();render()}
  else if(a=="flip"){V.flip=!V.flip;render()}
  else if(a=="skip"){nextLearn();render()}
@@ -136,6 +172,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
  else if(a=="start"){V.t={n:0,ok:0,done:false,qs:plan().ids};pick();test()}
  else if(a=="check")check();
  else if(a=="tnext")tnext();
+ else if(a=="sstart"){V.s={n:0,ok:0,done:false,qs:splan().ids};spick();sen()}
+ else if(a=="scheck")schk();
+ else if(a=="snext")snext();
+ else if(a=="tip"){const e=$("#er");e.style.color="var(--mu)";e.textContent=V.s.q.w.h}
+ else if(a=="sgate"){S.sg=gateOn()?0:1;save();V.s=null;sen()}
+ else if(a=="mk"){V.bk=btoa(unescape(encodeURIComponent(JSON.stringify(S))));V.dm=L("cp2");data();const b=$("#bk");if(b){b.focus();b.select()}try{navigator.clipboard.writeText(V.bk).then(()=>{V.dm=L("cp");const e=$("#dm");if(e)e.textContent=V.dm}).catch(()=>{})}catch(e){}}
+ else if(a=="ld"){try{const o=JSON.parse(decodeURIComponent(escape(atob($("#bk").value.trim()))));if(!o||typeof o.l!="object"||typeof o.s!="object")throw 0;S=o;S.q=S.q||{};save();V.dm=L("ok2")}catch(e){V.dm=L("bad")}V.bk=$("#bk").value;data()}
+ else if(a=="rs"){if(!V.rs){V.rs=1;data()}else{S={l:{},s:{},q:{},ui:S.ui};save();V.rs=0;V.bk="";V.dm=L("rsd");data()}}
  else if(a=="ui"){S.ui=ui()=="tr"?"de":"tr";save();render()}
  else if(a=="ch"){const i=$("#in");i.value+=d.c;i.focus()}
  else if(a=="open"){V.scr="detail";V.id=+d.id;render()}
