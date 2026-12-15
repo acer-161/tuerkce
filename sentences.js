@@ -211,4 +211,123 @@ Bana ödünç para verir misin?|Leihst du mir Geld?~Kannst du mir Geld leihen?|�
 Bugün mutlu görünüyorsun.|Du siehst heute glücklich aus.~Heute siehst du glücklich aus.|görünmek
 Neden üzgünsün?|Warum bist du traurig?
 Merak etme, her şey düzelecek.|Mach dir keine Sorgen, alles wird gut.~Keine Sorge, alles wird besser.~Sorge dich nicht, alles wird gut.|merak etmek, düzelmek
-Seni görmek çok güzel.|Es ist schön, dich zu sehen.~Es ist sehr schön, dich zu sehen.~Dich zu sehen ist sehr schön.|görmek`;
+Seni görmek çok güzel.|Es ist schön, dich zu sehen.~Es ist sehr schön, dich zu sehen.~Dich zu sehen ist sehr schön.|görmek
+Anne çay içiyor.|Die Mutter trinkt Tee.~Mama trinkt Tee.|içmek
+Baba ekmek alıyor.|Der Vater kauft Brot.~Papa kauft Brot.|almak
+Kardeşim okula gidiyor.|Mein Bruder geht zur Schule.~Meine Schwester geht zur Schule.|gitmek
+Çocuk süt içiyor.|Das Kind trinkt Milch.|içmek
+Arkadaşım kitap okuyor.|Mein Freund liest ein Buch.~Meine Freundin liest ein Buch.|okumak
+Adam arabayı görüyor.|Der Mann sieht das Auto.|görmek
+Kadın telefonda konuşuyor.|Die Frau telefoniert.~Die Frau spricht am Telefon.|konuşmak
+Biz şehirde yaşıyoruz.|Wir leben in der Stadt.|yaşamak
+Siz nerede çalışıyorsunuz?|Wo arbeitet ihr?~Wo arbeiten Sie?|çalışmak
+Ne istiyorsun?|Was möchtest du?~Was willst du?|istemek
+Kim geliyor?|Wer kommt?|gelmek
+Neden ağlıyorsun?|Warum weinst du?|ağlamak
+Nasıl gidiyorsun?|Wie fährst du?~Wie gehst du?|gitmek
+Hangi kitabı okuyorsun?|Welches Buch liest du?|okumak
+Bugün çok yorgunum.|Heute bin ich sehr müde.~Ich bin heute sehr müde.
+Yarın okul yok.|Morgen ist keine Schule.~Morgen gibt es keine Schule.~Morgen haben wir keine Schule.
+Dün evdeydim.|Gestern war ich zu Hause.
+Şimdi yemek yiyoruz.|Jetzt essen wir.~Wir essen jetzt.|yemek
+Sabah çay, akşam süt içiyorum.|Morgens trinke ich Tee, abends Milch.~Am Morgen trinke ich Tee und am Abend Milch.|içmek
+Bu hafta çok iş var.|Diese Woche gibt es viel Arbeit.~Diese Woche ist viel Arbeit.
+İki elma ve üç ekmek istiyorum.|Ich möchte zwei Äpfel und drei Brote.~Ich will zwei Äpfel und drei Brote.|istemek
+Beş kitap alıyorum.|Ich kaufe fünf Bücher.~Ich nehme fünf Bücher.|almak
+Çocuk altı yaşında.|Das Kind ist sechs Jahre alt.~Das Kind ist sechs.
+Para yok.|Es gibt kein Geld.~Ich habe kein Geld.
+Su var mı?|Gibt es Wasser?~Ist Wasser da?
+Evde ekmek yok.|Es gibt kein Brot zu Hause.~Zu Hause ist kein Brot.~Zu Hause gibt es kein Brot.
+Burada telefon var mı?|Gibt es hier ein Telefon?~Ist hier ein Telefon?
+Orada büyük bir ev var.|Dort gibt es ein großes Haus.~Dort steht ein großes Haus.
+Bu araba çok eski.|Dieses Auto ist sehr alt.~Das Auto ist sehr alt.
+Çay sıcak, süt soğuk.|Der Tee ist heiß, die Milch ist kalt.~Der Tee ist warm, die Milch ist kalt.
+Bu kitap kolay ama o kitap zor.|Dieses Buch ist leicht, aber jenes Buch ist schwer.~Dieses Buch ist einfach, aber das andere Buch ist schwer.
+Araba çok hızlı gidiyor.|Das Auto fährt sehr schnell.|gitmek
+Kötü haber yok.|Es gibt keine schlechten Nachrichten.~Keine schlechten Nachrichten.
+Güzel bir şehirde yaşıyorum.|Ich lebe in einer schönen Stadt.|yaşamak
+Okul büyük ve yeni.|Die Schule ist groß und neu.
+İş zor ama çalışıyorum.|Die Arbeit ist schwer, aber ich arbeite.~Die Arbeit ist schwierig, aber ich arbeite weiter.|çalışmak
+Para için çalışıyorum.|Ich arbeite für Geld.|çalışmak
+Arkadaşımla çay içiyorum.|Ich trinke Tee mit meinem Freund.~Ich trinke Tee mit meiner Freundin.~Mit meinem Freund trinke ich Tee.~Mit meiner Freundin trinke ich Tee.|içmek
+Annem için kitap alıyorum.|Ich kaufe ein Buch für meine Mutter.~Ich kaufe meiner Mutter ein Buch.|almak
+Eve gidiyorum çünkü yorgunum.|Ich gehe nach Hause, weil ich müde bin.|gitmek
+Anlamıyorum çünkü çok hızlı konuşuyorsun.|Ich verstehe nicht, weil du zu schnell sprichst.~Ich verstehe es nicht, weil du sehr schnell sprichst.|anlamak, konuşmak
+Bekle, lütfen.|Warte, bitte.~Bitte warte.|beklemek
+Lütfen bana su ver.|Gib mir bitte Wasser.~Bitte gib mir Wasser.|vermek
+Evet, biliyorum.|Ja, ich weiß.|bilmek
+Hayır, bilmiyorum.|Nein, ich weiß es nicht.~Nein, ich weiß nicht.|bilmek
+Onu görüyor musun?|Siehst du ihn?~Siehst du sie?~Siehst du es?|görmek
+Bunu istemiyorum.|Das will ich nicht.~Ich will das nicht.~Ich möchte das nicht.|istemek
+Bir şey demiyor.|Er sagt nichts.~Sie sagt nichts.|demek
+Ne diyorsun?|Was sagst du?|demek
+Ben de gelmek istiyorum.|Ich möchte auch kommen.~Ich will auch kommen.|gelmek, istemek
+Sen de bizimle gel.|Komm du auch mit uns.~Komm auch mit uns.~Du kommst auch mit uns.|gelmek
+Onlar bizi bekliyor.|Sie warten auf uns.|beklemek
+Sizi çok seviyorum.|Ich liebe euch sehr.~Ich liebe Sie sehr.|sevmek
+Aile çok önemli.|Familie ist sehr wichtig.~Die Familie ist sehr wichtig.
+Bugün hava çok sıcak.|Heute ist es sehr warm.~Heute ist es sehr heiß.~Heute ist das Wetter sehr heiß.
+Gece çok soğuk.|In der Nacht ist es sehr kalt.~Nachts ist es sehr kalt.
+Et yemiyorum.|Ich esse kein Fleisch.|yemek
+Elmayı sevmiyorum.|Ich mag keine Äpfel.~Ich mag Äpfel nicht.~Ich mag den Apfel nicht.|sevmek
+Kahve içmiyorum.|Ich trinke keinen Kaffee.|içmek
+Çay mı kahve mi?|Tee oder Kaffee?
+Kitap mı okuyorsun?|Liest du ein Buch?|okumak
+Okula mı gidiyorsun?|Gehst du zur Schule?|gitmek
+Bu senin telefonun mu?|Ist das dein Telefon?~Ist das dein Handy?
+Bu benim arabam.|Das ist mein Auto.
+O onun evi.|Das ist sein Haus.~Das ist ihr Haus.
+Bu bizim okulumuz.|Das ist unsere Schule.
+Bu sizin odanız mı?|Ist das euer Zimmer?~Ist das Ihr Zimmer?
+Annemin adı Ayşe.|Der Name meiner Mutter ist Ayşe.~Meine Mutter heißt Ayşe.
+Kapı açık.|Die Tür ist offen.
+Masa çok büyük.|Der Tisch ist sehr groß.
+Odamda masa yok.|In meinem Zimmer gibt es keinen Tisch.~In meinem Zimmer ist kein Tisch.
+Yolda araba çok.|Auf der Straße sind viele Autos.~Es gibt viele Autos auf der Straße.
+Dün çok çalıştım.|Gestern habe ich viel gearbeitet.~Ich habe gestern viel gearbeitet.|çalışmak
+Ekmeği aldım.|Ich habe das Brot gekauft.~Ich habe das Brot genommen.|almak
+Kitabı okudum.|Ich habe das Buch gelesen.|okumak
+Çayı içtim.|Ich habe den Tee getrunken.|içmek
+Mektup yazdım.|Ich habe einen Brief geschrieben.|yazmak
+Dün onu gördüm.|Ich habe ihn gestern gesehen.~Ich habe sie gestern gesehen.~Gestern habe ich ihn gesehen.~Gestern habe ich sie gesehen.|görmek
+Annem geldi.|Meine Mutter ist gekommen.~Meine Mutter kam.~Meine Mutter ist angekommen.|gelmek
+Babam eve gitti.|Mein Vater ist nach Hause gegangen.~Mein Vater ging nach Hause.|gitmek
+Yarın sizi göreceğim.|Morgen sehe ich euch.~Morgen werde ich euch sehen.~Morgen sehe ich Sie.~Morgen werde ich Sie sehen.|görmek
+Yarın kitap okuyacağım.|Morgen werde ich ein Buch lesen.~Morgen lese ich ein Buch.|okumak
+Okula gitmeyeceğim.|Ich werde nicht zur Schule gehen.~Ich gehe nicht zur Schule.|gitmek
+Çalışmak istemiyorum.|Ich möchte nicht arbeiten.~Ich will nicht arbeiten.|çalışmak, istemek
+Türkçe öğrenmek kolay değil.|Türkisch zu lernen ist nicht leicht.~Türkisch zu lernen ist nicht einfach.~Es ist nicht leicht, Türkisch zu lernen.|öğrenmek
+Her şeyi anlıyorum.|Ich verstehe alles.|anlamak
+Burada kalıyorum.|Ich bleibe hier.~Ich wohne hier.|kalmak
+Evde kalmak istiyorum.|Ich möchte zu Hause bleiben.~Ich will zu Hause bleiben.|kalmak, istemek
+Saat beşte gidiyoruz.|Wir gehen um fünf Uhr.~Um fünf Uhr gehen wir.~Wir fahren um fünf Uhr.|gitmek
+Her gün çay içiyoruz.|Jeden Tag trinken wir Tee.~Wir trinken jeden Tag Tee.|içmek
+Bu ay çok param yok.|Diesen Monat habe ich nicht viel Geld.~Diesen Monat habe ich kaum Geld.
+Bebek uyuyor.|Das Baby schläft.|uyumak
+Anne ve baba işte.|Mama und Papa sind auf der Arbeit.~Mutter und Vater sind auf der Arbeit.
+Bugün pazartesi.|Heute ist Montag.
+Yarın salı.|Morgen ist Dienstag.
+Perşembe günü okul yok.|Am Donnerstag ist keine Schule.~Donnerstag gibt es keine Schule.
+Cumartesi evde kalıyorum.|Am Samstag bleibe ich zu Hause.~Samstags bleibe ich zu Hause.~Ich bleibe am Samstag zu Hause.|kalmak
+Mart ayında hava soğuk.|Im März ist es kalt.~Im März ist das Wetter kalt.
+Yaz sıcak, kış soğuk.|Der Sommer ist warm, der Winter ist kalt.~Im Sommer ist es heiß, im Winter ist es kalt.
+Elim soğuk.|Meine Hand ist kalt.~Meine Hände sind kalt.
+Gözlerim yorgun.|Meine Augen sind müde.
+Ayağım ağrıyor.|Mein Fuß tut weh.~Mein Fuß schmerzt.|ağrımak
+Saçım uzun.|Mein Haar ist lang.~Meine Haare sind lang.
+Su içmek sağlıklı.|Wasser trinken ist gesund.~Es ist gesund, Wasser zu trinken.|içmek
+Elma yemek çok iyi.|Äpfel zu essen ist sehr gut.~Es ist sehr gut, Äpfel zu essen.|yemek
+Peynir ve yumurta yiyorum.|Ich esse Käse und Eier.~Ich esse Käse und Ei.|yemek
+Kahvaltıda yumurta yiyorum.|Zum Frühstück esse ich Eier.~Ich esse Eier zum Frühstück.~Beim Frühstück esse ich Eier.|yemek
+Akşam yemeğinde balık var.|Zum Abendessen gibt es Fisch.~Es gibt Fisch zum Abendessen.~Beim Abendessen gibt es Fisch.
+Tavuk çok lezzetli.|Das Hähnchen ist sehr lecker.~Das Huhn ist sehr lecker.
+Çorba sıcak, dikkat et.|Die Suppe ist heiß, pass auf.~Die Suppe ist heiß, Vorsicht.|dikkat etmek
+Ben iyiyim ama sen yorgunsun.|Mir geht es gut, aber du bist müde.~Ich bin gut, aber du bist müde.
+Sen kimsin?|Wer bist du?
+Biz arkadaşız.|Wir sind Freunde.~Wir sind Freundinnen.
+Onlar kardeş.|Sie sind Geschwister.~Sie sind Brüder.~Sie sind Schwestern.
+Bu ne?|Was ist das?
+Bu bir kitap.|Das ist ein Buch.
+Bu benim annem.|Das ist meine Mutter.
+Babam doktor değil.|Mein Vater ist kein Arzt.~Mein Vater ist nicht Arzt.
+Ben öğretmen değilim.|Ich bin kein Lehrer.~Ich bin keine Lehrerin.`;

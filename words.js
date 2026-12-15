@@ -20,6 +20,29 @@ o|er, sie, es
 biz|wir
 siz|ihr, Sie
 onlar|sie (Plural)
+benim|mein
+senin|dein
+onun|sein/ihr
+bizim|unser
+sizin|euer/Ihr
+bana|mir
+sana|dir
+ona|ihm/ihr
+bize|uns
+size|euch/Ihnen
+onlara|ihnen
+beni|mich
+seni|dich
+onu|ihn/sie/es
+bizi|uns (Akk.)
+sizi|euch/Sie (Akk.)
+onları|sie (Akk.)
+bunu|das (Akk.)
+benimle|mit mir
+seninle|mit dir
+onunla|mit ihm/ihr
+bizimle|mit uns
+sizinle|mit euch/Ihnen
 ne|was
 kim|wer
 nerede|wo
@@ -92,6 +115,13 @@ eski|alt
 sıcak|warm, heiß
 soğuk|kalt
 çok|viel, sehr
+hiç|nie/überhaupt
+hiçbir|kein
+maalesef|leider
+emin|sicher (überzeugt)
+yorucu|anstrengend
+erkek|Mann/männlich
+pratik|Übung/praktisch
 az|wenig
 hızlı|schnell
 yavaş|langsam
@@ -107,6 +137,8 @@ burada|hier
 orada|dort
 var|es gibt
 yok|es gibt nicht
+değil|nicht (bei Nomen/Adjektiv)
+mi|Fragepartikel (mi/mı/mu/mü)
 gelmek|kommen|gel
 gitmek|gehen|gid
 yapmak|machen|yap
